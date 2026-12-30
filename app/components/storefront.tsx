@@ -29,15 +29,7 @@ const heroSlides = [
   { eyebrow: "A MORE CONFIDENT EVERYDAY", title: <>Feel good.<br /><em>Be your best.</em></>, description: "A little luxury in the details. Explore pieces designed to help you feel comfortable and confident in your own way.", caption: <>Your everyday<br />deserves elegance.</>, cta: "EXPLORE ZAARLAY" },
 ];
 
-const products: Product[] = [
-  { id: 1, name: "Everyday Comfort Bra", category: "Everyday Bras", price: 1590, description: "A soft, everyday essential designed around comfort and a confident fit.", sizes: ["32", "34", "36", "38"], colors: ["Rose", "Nude"], sku: "ZAA-BRA-001", tone: "rose", label: "Everyday essential", imagePosition: "0% 0%" },
-  { id: 2, name: "Pure Cotton Brief", category: "Cotton Panties", price: 550, description: "Breathable cotton comfort for your daily routine.", sizes: ["S", "M", "L", "XL"], colors: ["Ivory", "Blush"], sku: "ZAA-PAN-001", tone: "sand", imagePosition: "33.333% 0%" },
-  { id: 3, name: "Second-Skin Seamless Brief", category: "Seamless Briefs", price: 750, description: "A smooth, minimal layer made to feel effortless under outfits.", sizes: ["S", "M", "L", "XL"], colors: ["Nude", "Black"], sku: "ZAA-SEA-001", tone: "sage", label: "Smooth finish", imagePosition: "66.666% 0%" },
-  { id: 4, name: "The Signature Set", category: "Matching Sets", price: 2490, description: "A coordinated set that brings a little elegance to everyday moments.", sizes: ["32", "34", "36", "38"], colors: ["Plum", "Rose"], sku: "ZAA-SET-001", tone: "plum", label: "Signature", imagePosition: "100% 0%" },
-  { id: 5, name: "Élan Lace Set", category: "Premium Lace Sets", price: 3490, description: "Refined lace detailing with a soft, feminine finish.", sizes: ["32", "34", "36"], colors: ["Wine", "Black"], sku: "ZAA-LAC-001", tone: "wine", label: "Premium", imagePosition: "0% 100%" },
-  { id: 6, name: "Cloud Nine Nightwear", category: "Nightwear", price: 2790, description: "An easy, relaxed silhouette for slower evenings and restful nights.", sizes: ["S", "M", "L", "XL"], colors: ["Blue", "Ivory"], sku: "ZAA-NIT-001", tone: "blue", imagePosition: "33.333% 100%" },
-  { id: 7, name: "Sculpt & Smooth Shapewear", category: "Shapewear", price: 2990, description: "A smoothing layer designed to sit comfortably beneath your look.", sizes: ["S", "M", "L", "XL"], colors: ["Mocha", "Black"], sku: "ZAA-SHA-001", tone: " mocha", imagePosition: "66.666% 100%" },
-];
+
 
 const money = (value: number) => new Intl.NumberFormat("en-PK", { maximumFractionDigits: 0 }).format(value);
 
@@ -46,7 +38,7 @@ function BrandMark() {
 }
 
 export default function Storefront({ initialProducts }: { initialProducts?: StoreProduct[] }) {
-  const catalogue = initialProducts?.length ? initialProducts : products;
+  const catalogue = initialProducts ?? [];
   const [activeCategory, setActiveCategory] = useState("All");
   const [activeSlide, setActiveSlide] = useState(0);
   const [showBackToTop, setShowBackToTop] = useState(false);
