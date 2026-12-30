@@ -83,7 +83,7 @@ export default function CheckoutForm() {
   return <div className="checkout-layout">
     <section className="checkout-form-wrap"><p className="eyebrow">A FEW DETAILS</p><h1>Checkout</h1><p className="checkout-muted">Complete your delivery details. No account is needed — just enter your delivery information.</p>
       <form onSubmit={submit} className="checkout-form">
-        <div className="checkout-section-heading"><div><span>01</span><h2>Contact information</h2></div><a href="/account?next=%2Fcheckout">Sign in <small>(optional)</small></a></div><p className="checkout-guest-note">Checking out as a guest — no account or password required.</p>
+        <div className="checkout-section-heading"><div><span>01</span><h2>Contact information</h2></div><a href="/account?next=%2Fcheckout">Sign in</a></div>
         <label>Full name<input required minLength={2} maxLength={100} autoComplete="name" value={form.customerName} onChange={(e) => change("customerName", e.target.value)} /></label>
         <label>Mobile number<input required type="tel" autoComplete="tel" placeholder="03XXXXXXXXX" value={form.customerPhone} onChange={(e) => change("customerPhone", e.target.value)} /></label>
         <label>Email address <span>(optional)</span><input type="email" autoComplete="email" value={form.customerEmail} onChange={(e) => change("customerEmail", e.target.value)} /></label>
