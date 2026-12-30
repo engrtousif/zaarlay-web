@@ -30,6 +30,8 @@ const heroSlides = [
 
 const categories = ["All", "Everyday Bras", "Cotton Panties", "Seamless Briefs", "Matching Sets", "Premium Lace Sets", "Nightwear", "Shapewear"];
 
+const categoryImageUrls = ["https://fashiolabs.com/min/images/bra-ai-generator/product-rose.png","https://st.bigc-cs.com/cdn-cgi/image/format%3Dwebp%2Cquality%3D90/public/media/catalog/product/83/20/2000008094283/2000008094283_3-20240920091945-.jpg","https://choicelegacy.com.bd/cdn/shop/files/WhatsAppImage2026-04-08at6.13.58PM_1.jpg?v=1775650636&width=2000","https://www.lumine.ne.jp/uploads/images/resized/880x880/lumine/000062/000062/761f3b36.jpg","https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/a31fc1bd-c754-442b-a92a-8b50826e4ba4.png","https://www.tcdn.com.br/img/img_prod/1104848/conjunto_menina_moca_com_bojo_3434_2_d2be7a15905feb911b6a17ed746e5cb7.jpg","https://down-my.img.susercontent.com/file/cn-11134208-7ras8-m3oerd2adv201d"];
+
 const products: Product[] = [
   { id: 1, name: "Everyday Comfort Bra", category: "Everyday Bras", price: 1590, description: "A soft, everyday essential designed around comfort and a confident fit.", sizes: ["32", "34", "36", "38"], colors: ["Rose", "Nude"], sku: "ZAA-BRA-001", tone: "rose", label: "Everyday essential", imagePosition: "0% 0%" },
   { id: 2, name: "Pure Cotton Brief", category: "Cotton Panties", price: 550, description: "Breathable cotton comfort for your daily routine.", sizes: ["S", "M", "L", "XL"], colors: ["Ivory", "Blush"], sku: "ZAA-PAN-001", tone: "sand", imagePosition: "33.333% 0%" },
@@ -175,10 +177,7 @@ export default function Storefront({ initialProducts }: { initialProducts?: Stor
       <section className="category-section section-wrap">
         <div className="section-heading"><div><p className="eyebrow">FIND YOUR FEEL-GOOD</p><h2>Explore the collections</h2></div><p>Everyday favourites and little luxuries, thoughtfully brought together.</p></div>
         <div className="category-grid">
-          {categories.slice(1).map((category, index) => {
-            const imagePositions = ["0% 0%", "33.333% 0%", "66.666% 0%", "100% 0%", "0% 100%", "33.333% 100%", "66.666% 100%"];
-            return <button key={category} className={`category-tile category-image-tile tile-${index + 1}`} style={{ backgroundImage: "url(/zaarlay-product-catalog.webp)", backgroundPosition: imagePositions[index], backgroundSize: "400% 200%" }} onClick={() => chooseCategory(category)}><span className="tile-index">0{index + 1}</span><span className="tile-name">{category}</span><span className="tile-arrow">↗</span></button>;
-          })}
+          {categories.slice(1).map((category, index) => <button key={category} className={`category-tile category-image-tile tile-${index + 1}`} style={{ backgroundImage: `linear-gradient(180deg, rgba(35,25,28,.04), rgba(35,25,28,.62)), url("${categoryImageUrls[index]}")` }} onClick={() => chooseCategory(category)}><span className="tile-index">0{index + 1}</span><span className="tile-name">{category}</span><span className="tile-arrow">↗</span></button>)}
         </div>
       </section>
 
