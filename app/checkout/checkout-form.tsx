@@ -20,7 +20,8 @@ export default function CheckoutForm() {
   const [ordersEnabled, setOrdersEnabled] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const [placed, setPlaced] = useState<{ orderNumber: string; total: number } | null>(null);
+  const [placed, setPlaced] = useState<{ orderNumber: string; total: number; paymentMethod: "COD" | "JAZZCASH" | "BANK_TRANSFER" } | null>(null);
+  const [paymentMethod, setPaymentMethod] = useState<"COD" | "JAZZCASH" | "BANK_TRANSFER">("COD");
   const [form, setForm] = useState({
     customerName: "", customerPhone: "", customerEmail: "",
     shippingAddress: "", city: "", province: "Punjab", postalCode: "", customerNotes: "",
@@ -61,13 +62,13 @@ export default function CheckoutForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...form,
-          paymentMethod: "COD",
+          paymentMethod,
           items: cart.map((line) => ({ variantSku: line.variantSku, quantity: line.quantity })),
         }),
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "Your order could not be placed.");
-      setPlaced({ orderNumber: result.order.orderNumber, total: result.order.total });
+      setPlaced({ orderNumber: result.order.orderNumber, total: result.order.total, paymentMethod });
       setCart([]);
       window.localStorage.removeItem("zaarlay-cart");
     } catch (err) {
@@ -76,11 +77,11 @@ export default function CheckoutForm() {
   }
 
   if (!ready) return <div className="checkout-empty">Preparing your bag…</div>;
-  if (placed) return <section className="order-success"><span>✓</span><p className="eyebrow">ORDER RECEIVED</p><h1>Thank you.</h1><p>Your ZAARLAY order has been placed. Our team will confirm your Cash on Delivery order.</p><div><small>ORDER NUMBER</small><strong>{placed.orderNumber}</strong><small>ORDER TOTAL</small><strong>Rs. {money(placed.total)}</strong></div><a className="button-primary" href={"https://wa.me/923196642960?text=" + encodeURIComponent("Assalam-o-Alaikum, I placed ZAARLAY order " + placed.orderNumber + ". Please confirm my order.")} target="_blank" rel="noopener noreferrer">CONFIRM ON WHATSAPP ↗</a><a className="text-link" href="/">BACK TO ZAARLAY</a></section>;
+  if (placed) return <section className="order-success"><span>✓</span><p className="eyebrow">ORDER RECEIVED</p><h1>Thank you.</h1><p>Your ZAARLAY order has been placed. {placed.paymentMethod === "COD" ? "Our team will contact you to confirm your Cash on Delivery order." : "Your order is reserved. Please contact ZAARLAY on WhatsApp for " + (placed.paymentMethod === "JAZZCASH" ? "JazzCash" : "bank transfer") + " payment instructions. Your order will be confirmed after payment verification."}</p><div><small>ORDER NUMBER</small><strong>{placed.orderNumber}</strong><small>ORDER TOTAL</small><strong>Rs. {money(placed.total)}</strong></div><a className="button-primary" href={"https://wa.me/923196642960?text=" + encodeURIComponent("Assalam-o-Alaikum, I placed ZAARLAY order " + placed.orderNumber + " using " + placed.paymentMethod.replace("_", " ") + ". Please guide me with the payment / order confirmation.")} target="_blank" rel="noopener noreferrer">CONTACT US ON WHATSAPP ↗</a><a className="text-link" href="/">BACK TO ZAARLAY</a></section>;
   if (cart.length === 0) return <section className="checkout-empty"><p className="eyebrow">YOUR BAG IS EMPTY</p><h1>Nothing here just yet.</h1><p>Explore the ZAARLAY collection and add your favourites.</p><a className="button-primary" href="/#shop">SHOP THE COLLECTION ↗</a></section>;
 
   return <div className="checkout-layout">
-    <section className="checkout-form-wrap"><p className="eyebrow">A FEW DETAILS</p><h1>Checkout</h1><p className="checkout-muted">Complete your delivery details. We currently accept Cash on Delivery.</p>
+    <section className="checkout-form-wrap"><p className="eyebrow">A FEW DETAILS</p><h1>Checkout</h1><p className="checkout-muted">Complete your delivery details. No account is needed — just enter your delivery information.</p>
       <form onSubmit={submit} className="checkout-form">
         <h2>Contact information</h2>
         <label>Full name<input required minLength={2} maxLength={100} autoComplete="name" value={form.customerName} onChange={(e) => change("customerName", e.target.value)} /></label>
@@ -91,7 +92,11 @@ export default function CheckoutForm() {
         <div className="checkout-two-col"><label>City<input required value={form.city} onChange={(e) => change("city", e.target.value)} /></label><label>Province<select value={form.province} onChange={(e) => change("province", e.target.value)}><option>Punjab</option><option>Sindh</option><option>Khyber Pakhtunkhwa</option><option>Balochistan</option><option>Islamabad Capital Territory</option><option>Gilgit-Baltistan</option><option>Azad Jammu and Kashmir</option></select></label></div>
         <label>Postal code <span>(optional)</span><input value={form.postalCode} onChange={(e) => change("postalCode", e.target.value)} /></label>
         <label>Order notes <span>(optional)</span><textarea maxLength={1000} value={form.customerNotes} onChange={(e) => change("customerNotes", e.target.value)} /></label>
-        <div className="payment-choice"><span>PAYMENT METHOD</span><strong>Cash on Delivery</strong><small>Pay in cash when your parcel arrives.</small></div>
+        <fieldset className="checkout-payment-options"><legend>Payment method</legend>
+          <label className={paymentMethod === "COD" ? "selected" : ""}><input type="radio" name="paymentMethod" value="COD" checked={paymentMethod === "COD"} onChange={() => setPaymentMethod("COD")} /><span><strong>Cash on Delivery</strong><small>Pay cash when your parcel arrives.</small></span></label>
+          <label className={paymentMethod === "JAZZCASH" ? "selected" : ""}><input type="radio" name="paymentMethod" value="JAZZCASH" checked={paymentMethod === "JAZZCASH"} onChange={() => setPaymentMethod("JAZZCASH")} /><span><strong>JazzCash</strong><small>Pay through JazzCash. Payment instructions will be shared after order placement.</small></span></label>
+          <label className={paymentMethod === "BANK_TRANSFER" ? "selected" : ""}><input type="radio" name="paymentMethod" value="BANK_TRANSFER" checked={paymentMethod === "BANK_TRANSFER"} onChange={() => setPaymentMethod("BANK_TRANSFER")} /><span><strong>Bank Transfer</strong><small>Transfer to our bank account. Details will be shared after order placement.</small></span></label>
+        </fieldset>
         {!ordersEnabled && <p className="checkout-notice">Online ordering is not open yet. This is currently a ZAARLAY preview; please check back when the store launch is announced.</p>}
         {error && <p className="checkout-error" role="alert">{error}</p>}
         <button className="checkout-submit" type="submit" disabled={busy || !ordersEnabled}>{busy ? "PLACING YOUR ORDER…" : ordersEnabled ? "PLACE ORDER · RS. " + money(subtotal + shipping) : "ORDERS NOT OPEN YET"}</button>
