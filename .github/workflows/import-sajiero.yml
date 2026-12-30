@@ -1,0 +1,29 @@
+name: Import Sajiero test catalogue
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: "Type IMPORT-SAJIERO to replace the active test catalogue"
+        required: true
+        type: string
+
+jobs:
+  import:
+    if: ${{ inputs.confirm == 'IMPORT-SAJIERO' }}
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install
+      - name: Generate Prisma Client
+        run: npx prisma generate
+      - name: Import Sajiero catalogue for testing
+        run: npx tsx scripts/import-sajiero.ts
