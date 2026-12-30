@@ -7,8 +7,8 @@ on:
 
 jobs:
   seed:
-    # Run only when the pushed commit message explicitly contains "run seed".
-    if: ${{ contains(github.event.head_commit.message, 'run seed') }}
+    # Skip the legacy starter-catalogue seed for Sajiero import commits.
+    if: ${{ contains(github.event.head_commit.message, 'run seed') && !contains(github.event.head_commit.message, 'run seed sajiero') }}
     runs-on: ubuntu-latest
     env:
       DATABASE_URL: ${{ secrets.DATABASE_URL }}
