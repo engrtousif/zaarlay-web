@@ -496,3 +496,21 @@ body{background:#fbfaf7;color:#101c2d}
 @keyframes zaarlay-drift{0%,100%{translate:0 0}50%{translate:0 -10px}}
 @media(max-width:650px){.brand-mark img{width:166px;max-height:50px}.footer-brand .brand-mark img{width:230px}.checkout-header .brand-mark img{width:165px}.admin-topbar .brand-mark img{width:145px}.admin-login-card .brand-mark img{width:205px}.hero-emblem{width:90px}.hero-emblem span{font-size:60px}.hero-slide-controls{right:7%;bottom:6%}.back-to-top{right:16px;bottom:114px;width:44px;height:44px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* Round, animated floating contact buttons and clear back-to-top spacing */
+.floating-contact{z-index:50;right:18px;bottom:18px;gap:12px;align-items:center}
+.floating-contact a{position:relative;isolation:isolate;width:56px;height:56px;min-width:56px;padding:0;border:1px solid rgba(255,255,255,.55);border-radius:50%;display:grid;place-items:center;gap:0;box-shadow:0 8px 24px rgba(16,28,45,.22);animation:zaarlay-float 3s ease-in-out infinite;transition:transform .25s ease,box-shadow .25s ease}
+.floating-contact a::before{content:"";position:absolute;inset:-5px;border:1px solid currentColor;border-radius:50%;opacity:.38;z-index:-1;animation:zaarlay-contact-pulse 2.4s ease-out infinite}
+.floating-contact a:hover{transform:translateY(-4px) scale(1.06);box-shadow:0 12px 28px rgba(16,28,45,.28)}
+.floating-contact a span{font-size:25px;line-height:1}
+.floating-contact a b{display:none}
+.floating-whatsapp{background:#168b52;color:#fff}
+.floating-call{background:#101c2d;color:#c8a64a}
+.floating-contact .floating-call{animation-delay:-1.5s}
+.floating-contact .floating-call::before{animation-delay:-1.2s}
+.back-to-top{bottom:154px;z-index:60}
+@keyframes zaarlay-contact-pulse{0%{transform:scale(.86);opacity:.45}75%,100%{transform:scale(1.28);opacity:0}}
+@keyframes zaarlay-float{0%,100%{translate:0 0}50%{translate:0 -4px}}
+@media(max-width:650px){.floating-contact{right:12px;bottom:12px;gap:10px}.floating-contact a{width:50px;height:50px;min-width:50px}.floating-contact a span{font-size:23px}.back-to-top{right:16px;bottom:140px;width:44px;height:44px}}
+@media(prefers-reduced-motion:reduce){.floating-contact a,.floating-contact a::before{animation:none!important}}
