@@ -88,7 +88,7 @@ export default function ProductCreateForm({ categories }: { categories: Category
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "Product could not be created.");
       setMessage("Product created with image and zero stock. Enter verified inventory below.");
-      setName(""); setSlug(""); setSku(""); setDescription(""); setPrice(""); setCompareAtPrice(""); setImage(null); setImagePreview("");
+      setName(""); setSlug(""); setSku(""); setDescription(""); setPrice(""); setCompareAtPrice(""); setImage(null); setImagePreview(""); setImageInputKey((key) => key + 1);
       router.refresh();
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Product could not be created.");
