@@ -175,7 +175,10 @@ export default function Storefront({ initialProducts }: { initialProducts?: Stor
       <section className="category-section section-wrap">
         <div className="section-heading"><div><p className="eyebrow">FIND YOUR FEEL-GOOD</p><h2>Explore the collections</h2></div><p>Everyday favourites and little luxuries, thoughtfully brought together.</p></div>
         <div className="category-grid">
-          {categories.slice(1).map((category, index) => <button key={category} className={`category-tile tile-${index + 1}`} onClick={() => chooseCategory(category)}><span className="tile-index">0{index + 1}</span><span className="tile-name">{category}</span><span className="tile-arrow">↗</span></button>)}
+          {categories.slice(1).map((category, index) => {
+            const imagePositions = ["0% 0%", "33.333% 0%", "66.666% 0%", "100% 0%", "0% 100%", "33.333% 100%", "66.666% 100%"];
+            return <button key={category} className={`category-tile category-image-tile tile-${index + 1}`} style={{ backgroundImage: "url(/zaarlay-product-catalog.webp)", backgroundPosition: imagePositions[index], backgroundSize: "400% 200%" }} onClick={() => chooseCategory(category)}><span className="tile-index">0{index + 1}</span><span className="tile-name">{category}</span><span className="tile-arrow">↗</span></button>;
+          })}
         </div>
       </section>
 
