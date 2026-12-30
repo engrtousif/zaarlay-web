@@ -37,7 +37,7 @@ const products: Product[] = [
 const money = (value: number) => new Intl.NumberFormat("en-PK", { maximumFractionDigits: 0 }).format(value);
 
 function BrandMark() {
-  return <a className="brand-mark" href="#" aria-label="ZAARLAY home"><span className="brand-z">Z</span><span>ZAARLAY</span></a>;
+  return <a className="brand-mark" href="#home" aria-label="ZAARLAY home"><img src="/zaarlay-logo.svg" alt="ZAARLAY — Elegance in every Essence" /></a>;
 }
 
 export default function Storefront({ initialProducts }: { initialProducts?: StoreProduct[] }) {
@@ -130,7 +130,7 @@ export default function Storefront({ initialProducts }: { initialProducts?: Stor
           <div className="hero-buttons"><a className="button-primary" href="#shop">SHOP THE COLLECTION <span>↗</span></a><a className="text-link" href="#story">Discover our story</a></div>
           <p className="urdu-line">خوبصورتی بھی، اعتماد بھی۔</p>
         </div>
-        <div className="hero-art" aria-label="Abstract ZAARLAY brand artwork">
+        <div className="hero-art" aria-label="ZAARLAY signature gold and navy emblem"><div className="hero-emblem"><span>Z</span></div>
           <div className="art-orbit orbit-one" /><div className="art-orbit orbit-two" />
           <div className="art-sun" /><div className="art-ribbon ribbon-one" /><div className="art-ribbon ribbon-two" />
           <div className="art-caption"><span>THE ZAARLAY EDIT</span><strong>Comfort<br />in every detail.</strong></div>
