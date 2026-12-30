@@ -25,19 +25,19 @@ type CartLine = { product: Product; size: string; color: string; quantity: numbe
 const categories = ["All", "Everyday Bras", "Cotton Panties", "Seamless Briefs", "Matching Sets", "Premium Lace Sets", "Nightwear", "Shapewear"];
 
 const products: Product[] = [
-  { id: 1, name: "Everyday Comfort Bra", category: "Everyday Bras", price: 1590, description: "A soft, everyday essential designed around comfort and a confident fit.", sizes: ["32", "34", "36", "38"], colors: ["Rose", "Nude"], sku: "VEL-BRA-001", tone: "rose", label: "Everyday essential", imagePosition: "0% 0%" },
-  { id: 2, name: "Pure Cotton Brief", category: "Cotton Panties", price: 550, description: "Breathable cotton comfort for your daily routine.", sizes: ["S", "M", "L", "XL"], colors: ["Ivory", "Blush"], sku: "VEL-PAN-001", tone: "sand", imagePosition: "33.333% 0%" },
-  { id: 3, name: "Second-Skin Seamless Brief", category: "Seamless Briefs", price: 750, description: "A smooth, minimal layer made to feel effortless under outfits.", sizes: ["S", "M", "L", "XL"], colors: ["Nude", "Black"], sku: "VEL-SEA-001", tone: "sage", label: "Smooth finish", imagePosition: "66.666% 0%" },
-  { id: 4, name: "The Signature Set", category: "Matching Sets", price: 2490, description: "A coordinated set that brings a little elegance to everyday moments.", sizes: ["32", "34", "36", "38"], colors: ["Plum", "Rose"], sku: "VEL-SET-001", tone: "plum", label: "Signature", imagePosition: "100% 0%" },
-  { id: 5, name: "Élan Lace Set", category: "Premium Lace Sets", price: 3490, description: "Refined lace detailing with a soft, feminine finish.", sizes: ["32", "34", "36"], colors: ["Wine", "Black"], sku: "VEL-LAC-001", tone: "wine", label: "Premium", imagePosition: "0% 100%" },
-  { id: 6, name: "Cloud Nine Nightwear", category: "Nightwear", price: 2790, description: "An easy, relaxed silhouette for slower evenings and restful nights.", sizes: ["S", "M", "L", "XL"], colors: ["Blue", "Ivory"], sku: "VEL-NIT-001", tone: "blue", imagePosition: "33.333% 100%" },
-  { id: 7, name: "Sculpt & Smooth Shapewear", category: "Shapewear", price: 2990, description: "A smoothing layer designed to sit comfortably beneath your look.", sizes: ["S", "M", "L", "XL"], colors: ["Mocha", "Black"], sku: "VEL-SHA-001", tone: " mocha", imagePosition: "66.666% 100%" },
+  { id: 1, name: "Everyday Comfort Bra", category: "Everyday Bras", price: 1590, description: "A soft, everyday essential designed around comfort and a confident fit.", sizes: ["32", "34", "36", "38"], colors: ["Rose", "Nude"], sku: "ZAA-BRA-001", tone: "rose", label: "Everyday essential", imagePosition: "0% 0%" },
+  { id: 2, name: "Pure Cotton Brief", category: "Cotton Panties", price: 550, description: "Breathable cotton comfort for your daily routine.", sizes: ["S", "M", "L", "XL"], colors: ["Ivory", "Blush"], sku: "ZAA-PAN-001", tone: "sand", imagePosition: "33.333% 0%" },
+  { id: 3, name: "Second-Skin Seamless Brief", category: "Seamless Briefs", price: 750, description: "A smooth, minimal layer made to feel effortless under outfits.", sizes: ["S", "M", "L", "XL"], colors: ["Nude", "Black"], sku: "ZAA-SEA-001", tone: "sage", label: "Smooth finish", imagePosition: "66.666% 0%" },
+  { id: 4, name: "The Signature Set", category: "Matching Sets", price: 2490, description: "A coordinated set that brings a little elegance to everyday moments.", sizes: ["32", "34", "36", "38"], colors: ["Plum", "Rose"], sku: "ZAA-SET-001", tone: "plum", label: "Signature", imagePosition: "100% 0%" },
+  { id: 5, name: "Élan Lace Set", category: "Premium Lace Sets", price: 3490, description: "Refined lace detailing with a soft, feminine finish.", sizes: ["32", "34", "36"], colors: ["Wine", "Black"], sku: "ZAA-LAC-001", tone: "wine", label: "Premium", imagePosition: "0% 100%" },
+  { id: 6, name: "Cloud Nine Nightwear", category: "Nightwear", price: 2790, description: "An easy, relaxed silhouette for slower evenings and restful nights.", sizes: ["S", "M", "L", "XL"], colors: ["Blue", "Ivory"], sku: "ZAA-NIT-001", tone: "blue", imagePosition: "33.333% 100%" },
+  { id: 7, name: "Sculpt & Smooth Shapewear", category: "Shapewear", price: 2990, description: "A smoothing layer designed to sit comfortably beneath your look.", sizes: ["S", "M", "L", "XL"], colors: ["Mocha", "Black"], sku: "ZAA-SHA-001", tone: " mocha", imagePosition: "66.666% 100%" },
 ];
 
 const money = (value: number) => new Intl.NumberFormat("en-PK", { maximumFractionDigits: 0 }).format(value);
 
 function BrandMark() {
-  return <a className="brand-mark" href="#" aria-label="ZAARLAY home"><span className="brand-v">V</span><span>ZAARLAY</span></a>;
+  return <a className="brand-mark" href="#" aria-label="ZAARLAY home"><span className="brand-z">Z</span><span>ZAARLAY</span></a>;
 }
 
 export default function Storefront({ initialProducts }: { initialProducts?: StoreProduct[] }) {
@@ -159,7 +159,7 @@ export default function Storefront({ initialProducts }: { initialProducts?: Stor
           <div className="filter-row"><div className="category-filters">{categories.map((category) => <button key={category} className={activeCategory === category ? "filter-chip active" : "filter-chip"} onClick={() => setActiveCategory(category)}>{category}</button>)}</div><span className="result-count">{visibleProducts.length} pieces</span></div>
           <div className="product-grid">
             {visibleProducts.map((product, index) => <article className="product-card" key={product.id}>
-              <div className={`product-art product-${product.tone.trim()}`} style={product.imageUrl ? { backgroundImage: `url("${product.imageUrl}")`, backgroundPosition: "center", backgroundSize: "cover" } : { backgroundImage: "url(/zaarlay-product-catalog.webp)", backgroundPosition: product.imagePosition, backgroundSize: "400% 200%" }}><span className="product-number">V / 0{index + 1}</span>{product.label && <span className="product-label">{product.label}</span>}</div>
+              <div className={`product-art product-${product.tone.trim()}`} style={product.imageUrl ? { backgroundImage: `url("${product.imageUrl}")`, backgroundPosition: "center", backgroundSize: "cover" } : { backgroundImage: "url(/zaarlay-product-catalog.webp)", backgroundPosition: product.imagePosition, backgroundSize: "400% 200%" }}><span className="product-number">Z / 0{index + 1}</span>{product.label && <span className="product-label">{product.label}</span>}</div>
               <div className="product-info"><div><p className="product-category">{product.category}</p><h3>{product.name}</h3></div><div className="product-price-wrap"><strong className="product-price">Rs. {money(product.price)}</strong>{product.compareAtPrice && product.compareAtPrice > product.price && <><del className="product-original-price">Rs. {money(product.compareAtPrice)}</del><span className="product-discount">{Math.round((1 - product.price / product.compareAtPrice) * 100)}% OFF</span></>}</div></div>
               <p className="product-description">{product.description}</p>
               <div className="product-bottom"><span>{product.sizes.join(" · ")}</span><button onClick={() => { setSelectedProduct(product); setSelectedSize(product.sizes[0]); setSelectedColor(product.colors[0]); }}>SELECT OPTIONS <span>＋</span></button></div>
@@ -171,7 +171,7 @@ export default function Storefront({ initialProducts }: { initialProducts?: Stor
       </section>
 
       <section className="story-section section-wrap" id="story">
-        <div className="story-art"><div className="story-circle"><span>V</span></div><p>SOFTNESS IS A STATEMENT.</p></div>
+        <div className="story-art"><div className="story-circle"><span>Z</span></div><p>SOFTNESS IS A STATEMENT.</p></div>
         <div className="story-copy"><p className="eyebrow">A NOTE FROM ZAARLAY</p><h2>Confidence begins<br /><em>with comfort.</em></h2><p>We believe every woman deserves to feel comfortable, considered and confident — in her own way, every day. ZAARLAY brings together thoughtful essentials and understated elegance, with a focus on the details that make a difference.</p><a href="#shop" className="text-link">Explore the collection ↗</a></div>
       </section>
 

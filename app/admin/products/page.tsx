@@ -32,7 +32,7 @@ export default async function AdminProductsPage() {
   }), prisma.category.findMany({ where: { isActive: true }, orderBy: { sortOrder: "asc" }, select: { id: true, name: true } })]);
 
   return <main className="admin-shell">
-    <header className="admin-topbar"><a className="brand-mark" href="/"><span className="brand-v">V</span><span>ZAARLAY</span></a><div><a href="/admin">Dashboard</a><a href="/admin/orders">Orders</a><span>{admin.name}</span></div></header>
+    <header className="admin-topbar"><a className="brand-mark" href="/"><span className="brand-z">Z</span><span>ZAARLAY</span></a><div><a href="/admin">Dashboard</a><a href="/admin/orders">Orders</a><span>{admin.name}</span></div></header>
     <section className="admin-content">
       <p className="eyebrow">CATALOGUE & INVENTORY</p><h1>Products</h1><p className="admin-muted">Initial catalogue entries use planning prices. Enter actual stock only after physically verifying inventory.</p><ProductCreateForm categories={categories} />
       {products.length === 0 ? <div className="admin-panel"><p>No products yet. Run the catalogue seed after database setup.</p></div> : <div className="admin-product-list">{products.map((product) => <article className="admin-product-card" key={product.id}>
