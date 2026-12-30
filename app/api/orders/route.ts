@@ -1,6 +1,7 @@
 import { randomInt } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { getCustomerSession } from "@/lib/auth";
 import { checkoutSchema } from "@/lib/validators";
 
 export const runtime = "nodejs";
@@ -13,6 +14,9 @@ class CheckoutError extends Error {
 }
 
 export async function POST(request: NextRequest) {
+  const customer = await getCustomerSession();
+  if (!customer) return NextResponse.json({ error: "Please sign in to place your order." }, { status: 401 });
+
   let payload: unknown;
   try {
     payload = await request.json();
@@ -110,6 +114,7 @@ export async function POST(request: NextRequest) {
       const order = await tx.order.create({
         data: {
           orderNumber,
+          userId: customer.id,
           paymentMethod: parsed.data.paymentMethod,
           paymentStatus: parsed.data.paymentMethod === "BANK_TRANSFER" ? "AWAITING_VERIFICATION" : "PENDING",
           subtotal,
