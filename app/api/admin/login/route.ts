@@ -22,6 +22,13 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Enter a valid email and password." }, { status: 400 });
   }
 
+  if (!process.env.DATABASE_URL) {
+    return NextResponse.json({ error: "Database is not configured. Please check the Vercel DATABASE_URL environment variable." }, { status: 503 });
+  }
+  if (!process.env.AUTH_SECRET || process.env.AUTH_SECRET.length < 32) {
+    return NextResponse.json({ error: "Admin authentication is not configured. Please set a 32+ character AUTH_SECRET in Vercel and redeploy." }, { status: 503 });
+  }
+
   try {
     const user = await prisma.user.findUnique({ where: { email: parsed.data.email.toLowerCase() } });
     if (!user || !user.isActive || (user.role !== "ADMIN" && user.role !== "STAFF")) {
@@ -50,7 +57,8 @@ export async function POST(request: NextRequest) {
     });
     await createAdminSession({ id: user.id, role: user.role });
     return NextResponse.json({ user: { name: user.name, role: user.role } });
-  } catch {
-    return NextResponse.json({ error: "Sign-in is temporarily unavailable." }, { status: 503 });
+  } catch (error) {
+    console.error("[admin/login] Sign-in failed:", error instanceof Error ? { name: error.name, message: error.message } : "Unknown error");
+    return NextResponse.json({ error: "Sign-in is temporarily unavailable. Please check the Vercel function logs." }, { status: 503 });
   }
 }
