@@ -58,12 +58,17 @@ export default function Storefront({ initialProducts }: { initialProducts?: Stor
   const [showFavoritesOnly, setShowFavoritesOnly] = useState(false);
   const [shareNotice, setShareNotice] = useState("");
   const [expandedDescriptions, setExpandedDescriptions] = useState<string[]>([]);
+  const [showAllProducts, setShowAllProducts] = useState(false);
   const visibleProducts = useMemo(() => catalogue.filter((product) => {
     const matchesCategory = activeCategory === "All" || product.category === activeCategory;
     const matchesSearch = (product.name + " " + product.category).toLowerCase().includes(search.toLowerCase());
     const matchesFavorites = !showFavoritesOnly || favorites.includes(String(product.id));
     return matchesCategory && matchesSearch && matchesFavorites;
   }), [activeCategory, search, catalogue, favorites, showFavoritesOnly]);
+  useEffect(() => {
+    setShowAllProducts(false);
+  }, [activeCategory, search, showFavoritesOnly]);
+
   useEffect(() => {
     const updateBackToTop = () => setShowBackToTop(window.scrollY > 300);
     updateBackToTop();
@@ -244,7 +249,7 @@ export default function Storefront({ initialProducts }: { initialProducts?: Stor
         <div className="section-wrap">
           <div className="section-heading shop-heading"><div><p className="eyebrow">THE ZAARLAY EDIT</p><h2>Made to feel wonderful</h2></div><p>Explore our considered collection of comfort-led essentials.</p></div>
           <div className="filter-row"><div className="category-filters">{categories.map((category) => <button key={category} className={activeCategory === category ? "filter-chip active" : "filter-chip"} onClick={() => setActiveCategory(category)}>{category}</button>)}<button className={showFavoritesOnly ? "filter-chip active" : "filter-chip"} onClick={() => setShowFavoritesOnly((value) => !value)}>♡ Favourites ({favorites.length})</button></div><span className="result-count">{visibleProducts.length} pieces</span></div>
-          <div className="product-grid">
+          <div className={showAllProducts ? "product-grid products-expanded" : "product-grid products-limited"}>
             {visibleProducts.map((product, index) => <article className="product-card" key={product.id}>
               <div className={`product-art product-${product.tone.trim()}`}><span className="product-number">Z / {String(index + 1).padStart(2, "0")}</span>{product.imageUrl && <img className="product-card-image" src={product.imageUrl} alt={product.name} loading="lazy" onError={(event) => { event.currentTarget.style.display = "none"; }} />}{product.label && <span className="product-label">{product.label}</span>}<div className="product-card-actions"><button type="button" className={favorites.includes(String(product.id)) ? "product-action favorite-action is-favorite" : "product-action favorite-action"} onClick={() => toggleFavorite(product)} aria-label={favorites.includes(String(product.id)) ? `Remove ${product.name} from favourites` : `Save ${product.name} to favourites`} aria-pressed={favorites.includes(String(product.id))} title={favorites.includes(String(product.id)) ? "Remove from favourites" : "Save to favourites"}>{favorites.includes(String(product.id)) ? "♥" : "♡"}</button><button type="button" className="product-action share-action" onClick={() => void shareProduct(product)} aria-label={`Share ${product.name}`} title="Share product"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" /></svg></button></div></div>
               <div className="product-info"><div><p className="product-category">{product.category}</p><h3>{product.name}</h3></div><div className="product-price-wrap"><strong className="product-price">Rs. {money(product.price)}</strong>{product.compareAtPrice && product.compareAtPrice > product.price && <><del className="product-original-price">Rs. {money(product.compareAtPrice)}</del><span className="product-discount">{Math.round((1 - product.price / product.compareAtPrice) * 100)}% OFF</span></>}</div></div>
@@ -252,6 +257,7 @@ export default function Storefront({ initialProducts }: { initialProducts?: Stor
               <div className="product-bottom"><span>{product.sizes.join(" · ") || "Size details on request"}</span><button type="button" className="product-cart-button" onClick={() => { setSelectedProduct(product); setSelectedSize(product.sizes[0] ?? ""); setSelectedColor(product.variants?.find((variant) => variant.size === product.sizes[0])?.color ?? product.colors[0] ?? "Default"); }}>ADD TO CART <span>＋</span></button></div>
             </article>)}
           </div>
+          {((visibleProducts.length > 8) || (visibleProducts.length > 4)) && <div className="explore-products-wrap">{visibleProducts.length > 8 && <button type="button" className="explore-products-button explore-desktop" onClick={() => setShowAllProducts((value) => !value)}>{showAllProducts ? "SHOW LESS" : "EXPLORE ALL PIECES"} <span>{showAllProducts ? "↑" : "↗"}</span></button>}{visibleProducts.length > 4 && <button type="button" className="explore-products-button explore-compact" onClick={() => setShowAllProducts((value) => !value)}>{showAllProducts ? "SHOW LESS" : "EXPLORE ALL PIECES"} <span>{showAllProducts ? "↑" : "↗"}</span></button>}</div>}
           {visibleProducts.length === 0 && <div className="empty-state"><h3>{showFavoritesOnly ? "No favourites saved yet" : "No pieces found"}</h3><p>{showFavoritesOnly ? "Tap the heart on any product to save it here for later." : "Try another search or collection."}</p><button onClick={() => { setSearch(""); setActiveCategory("All"); setShowFavoritesOnly(false); }}> {showFavoritesOnly ? "EXPLORE PRODUCTS" : "CLEAR FILTERS"}</button></div>}
           <p className="catalogue-note">Product visuals are ZAARLAY concept catalogue images. Please confirm that the actual supplier items match before accepting customer orders.</p>
         </div>
