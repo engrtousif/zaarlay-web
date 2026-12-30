@@ -47,6 +47,7 @@ export default function Storefront({ initialProducts }: { initialProducts?: Stor
   const [search, setSearch] = useState("");
   const [cart, setCart] = useState<CartLine[]>([]);
   const [cartReady, setCartReady] = useState(false);
+  const [customerAuthenticated, setCustomerAuthenticated] = useState(false);
   const [freeShippingThreshold, setFreeShippingThreshold] = useState(3500);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [selectedSize, setSelectedSize] = useState("");
@@ -79,6 +80,10 @@ export default function Storefront({ initialProducts }: { initialProducts?: Stor
   useEffect(() => {
     const timer = window.setInterval(() => setActiveSlide((current) => (current + 1) % heroSlides.length), 6000);
     return () => window.clearInterval(timer);
+  }, []);
+
+  useEffect(() => {
+    fetch("/api/account/session").then((response) => setCustomerAuthenticated(response.ok)).catch(() => setCustomerAuthenticated(false));
   }, []);
 
   useEffect(() => {
@@ -169,6 +174,11 @@ export default function Storefront({ initialProducts }: { initialProducts?: Stor
 
   function addSelectedProduct() {
     if (!selectedProduct || !selectedSize || !selectedColor) return;
+    if (!customerAuthenticated) {
+      const returnPath = "/?product=" + encodeURIComponent(String(selectedProduct.id));
+      window.location.assign("/account?next=" + encodeURIComponent(returnPath));
+      return;
+    }
     const selectedVariant = selectedProduct.variants?.find((variant) => variant.size === selectedSize && variant.color === selectedColor);
     const sizeSku = selectedSize.toUpperCase().replace(/[^A-Z0-9]+/g, "-");
     const colorSku = selectedColor.toUpperCase().replace(/[^A-Z0-9]+/g, "-");
@@ -204,6 +214,7 @@ export default function Storefront({ initialProducts }: { initialProducts?: Stor
         <div className="header-actions">
           <label className="search-box"><span>⌕</span><input aria-label="Search products" placeholder="Search" value={search} onChange={(event) => { setSearch(event.target.value); document.getElementById("shop")?.scrollIntoView({ behavior: "smooth" }); }} /></label>
           <button className={showFavoritesOnly ? "favorites-button active" : "favorites-button"} onClick={() => { setShowFavoritesOnly((value) => !value); document.getElementById("shop")?.scrollIntoView({ behavior: "smooth" }); }} aria-pressed={showFavoritesOnly} aria-label={`Show saved favourites, ${favorites.length} items`} title="Saved favourites">♡ <span>{favorites.length}</span></button>
+          <a className="customer-account-link" href="/account">{customerAuthenticated ? "My account" : "Sign in"}</a>
           <button className="bag-button" onClick={() => setCartOpen(true)} aria-label={`Shopping bag, ${cart.length} items`}>Bag <span>{cart.length}</span></button>
         </div>
       </header>
