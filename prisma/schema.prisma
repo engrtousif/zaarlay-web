@@ -179,6 +179,7 @@ model Order {
   customerName      String
   customerPhone     String
   customerEmail     String?
+  textMarketingOptIn Boolean              @default(false)
   shippingAddress   String               @db.Text
   city              String
   province          String
