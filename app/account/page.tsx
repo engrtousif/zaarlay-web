@@ -56,7 +56,8 @@ export default function AccountPage() {
 
   return <main className="customer-account-page">
     <header className="customer-account-header"><a className="brand-mark" href="/" aria-label="ZAARLAY home"><img src="/zaarlay-logo.svg" alt="ZAARLAY — Elegance in every Essence" /></a><a href="/">← Continue shopping</a></header>
-    <section className="customer-account-card">\n      {checkingSession ? <p className="customer-account-intro">Checking your account…</p> : sessionUser ? <><p className="eyebrow">YOUR ZAARLAY ACCOUNT</p><h1>Hello, {sessionUser.name.split(" ")[0]}.</h1><p className="customer-account-intro">You are signed in as {sessionUser.email}. You can now add products to your bag and place orders.</p><button className="customer-account-submit" type="button" onClick={() => window.location.assign("/")}>CONTINUE SHOPPING</button><button className="customer-account-signout" type="button" onClick={() => void logout()}>SIGN OUT</button></> : <>
+    <section className="customer-account-card">
+      {checkingSession ? <p className="customer-account-intro">Checking your account…</p> : sessionUser ? <><p className="eyebrow">YOUR ZAARLAY ACCOUNT</p><h1>Hello, {sessionUser.name.split(" ")[0]}.</h1><p className="customer-account-intro">You are signed in as {sessionUser.email}. You can now add products to your bag and place orders.</p><button className="customer-account-submit" type="button" onClick={() => window.location.assign("/")}>CONTINUE SHOPPING</button><button className="customer-account-signout" type="button" onClick={() => void logout()}>SIGN OUT</button></> : <>
       <p className="eyebrow">WELCOME TO ZAARLAY</p>
       <h1>{mode === "login" ? "Welcome back." : "Create your account."}</h1>
       <p className="customer-account-intro">{mode === "login" ? "Sign in to add your favourites to your bag and continue shopping." : "Join ZAARLAY to save your bag and shop with your account."}</p>
@@ -70,6 +71,7 @@ export default function AccountPage() {
         <button className="customer-account-submit" type="submit" disabled={busy}>{busy ? "PLEASE WAIT…" : mode === "login" ? "SIGN IN" : "CREATE ACCOUNT"}</button>
       </form>
       <p className="customer-account-footnote">Your account details are kept private and used to manage your ZAARLAY orders.</p>
+      </>}
     </section>
   </main>;
 }
