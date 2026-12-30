@@ -19,7 +19,7 @@ export default function ProductCreateForm({ categories }: { categories: Category
   const [sizes, setSizes] = useState(() => sizesForCategory(categories.find((category) => category.id === (categories[0]?.id ?? ""))?.name ?? "").join(", "));
   const [colors, setColors] = useState("Black, Nude");
   const [image, setImage] = useState<File | null>(null);
-  const [imagePreview, setImagePreview] = useState("");
+  const [imagePreview, setImagePreview] = useState("");\n  const [imageInputKey, setImageInputKey] = useState(0);
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -106,7 +106,7 @@ export default function ProductCreateForm({ categories }: { categories: Category
       <label>Sizes, comma separated<input required value={sizes} onChange={(e) => setSizes(e.target.value)} /><span>{/bra|set/i.test(categories.find((category) => category.id === categoryId)?.name ?? "") ? "Suggested bra/set sizes: 32, 34, 36, 38, 40, 42" : "Suggested clothing/panty sizes: XS, S, M, L, XL, XXL"}</span></label>
       <label>Colours, comma separated<input required value={colors} onChange={(e) => setColors(e.target.value)} /></label>
     </div>
-    <label className="admin-full-label">Product image <span>Required · JPG, PNG, WebP, GIF · Maximum 10 MB</span><input required type="file" accept="image/jpeg,image/png,image/webp,image/gif" onChange={chooseImage} />{imagePreview && <img className="admin-product-image-preview" src={imagePreview} alt="Selected product preview" />}</label>
+    <div className="admin-full-label"><span className="admin-upload-label">Product image <span>Required · JPG, PNG, WebP, GIF · Maximum 10 MB</span></span><div className="admin-image-picker"><input key={imageInputKey} id="admin-product-image" className="admin-image-input" required={!image} type="file" accept="image/jpeg,image/png,image/webp,image/gif" onChange={chooseImage} /><label className="admin-image-upload-button" htmlFor="admin-product-image"><span aria-hidden="true">↑</span>{image ? "Change image" : "Choose product image"}</label><span className="admin-image-file-name">{image ? image.name : "No image selected"}</span></div>{imagePreview && <img className="admin-product-image-preview" src={imagePreview} alt="Selected product preview" />}</div>
     <label className="admin-full-label">Description<textarea required minLength={10} value={description} onChange={(e) => setDescription(e.target.value)} /></label>
     <p>Choose an image from your phone or computer. Every size/colour combination is created with stock quantity zero. Add only physically verified stock after creating the product.</p>
     <button disabled={busy || categories.length === 0}>{busy ? "PLEASE WAIT…" : "CREATE PRODUCT"}</button>
