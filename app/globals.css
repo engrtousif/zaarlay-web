@@ -767,3 +767,20 @@ body{background:#fbfaf7;color:#101c2d}
 .admin-page-content .reports-heading{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .admin-page-content .reports-heading>a{color:#98772d;font-size:9px;font-weight:700;text-decoration:none}
 @media(max-width:760px){.admin-page-content>.admin-content{padding:0}.admin-page-content>.admin-content>h1{font-size:34px}.admin-page-content .reports-heading{align-items:flex-start;flex-direction:column}}
+
+
+/* Admin product removal and polished image picker */
+.product-remove-button{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 13px;border:1px solid #e5b7b4;border-radius:6px;background:#fff7f6;color:#a33f3a;font-size:10px;font-weight:700;letter-spacing:.02em;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.product-remove-button:hover:not(:disabled){transform:translateY(-1px);border-color:#c96b65;background:#fce9e7}
+.product-remove-button:disabled{opacity:.6;cursor:wait}
+.admin-upload-label{display:block;margin-bottom:10px;color:#253247;font-size:11px;font-weight:700}
+.admin-upload-label>span{display:block;margin-top:5px;color:#8a939e;font-size:9px;font-weight:400}
+.admin-image-picker{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.admin-image-input{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;clip-path:inset(50%);border:0}
+.admin-image-upload-button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:43px;padding:0 17px;border:1px solid #c8a64a;border-radius:6px;background:#101c2d;color:#f4dfa0;font-size:10px;font-weight:800;letter-spacing:.07em;cursor:pointer;transition:background .2s,transform .2s,box-shadow .2s}
+.admin-image-upload-button:hover{transform:translateY(-1px);background:#1c3049;box-shadow:0 5px 14px rgba(16,28,45,.13)}
+.admin-image-upload-button>span{font-size:17px;line-height:1}
+.admin-image-input:focus-visible+.admin-image-upload-button{outline:3px solid rgba(200,166,74,.35);outline-offset:3px}
+.admin-image-file-name{max-width:100%;overflow-wrap:anywhere;color:#7c8794;font-size:10px}
+.admin-product-image-preview{display:block;width:110px;height:125px;margin-top:13px;border:1px solid #e5e7ea;border-radius:7px;background:#f5f2ed;object-fit:cover}
+@media(max-width:520px){.admin-image-picker{align-items:flex-start;flex-direction:column;gap:8px}.product-remove-button{min-height:38px}}
