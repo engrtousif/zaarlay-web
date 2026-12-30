@@ -532,3 +532,29 @@ body{background:#fbfaf7;color:#101c2d}
 .category-image-tile .tile-name{max-width:85%;font-size:clamp(17px,1.7vw,23px);text-shadow:0 2px 12px rgba(0,0,0,.28)}
 .category-image-tile .tile-arrow{color:#f4dfaa}
 @media(max-width:650px){.category-image-tile{min-height:175px}.category-image-tile .tile-name{font-size:18px}}
+
+
+/* Product card sharing and saved favourites */
+.header-actions{gap:16px}
+.favorites-button{display:inline-flex;align-items:center;gap:5px;border:0;background:transparent;color:#101c2d;font-size:12px;letter-spacing:.06em;cursor:pointer;white-space:nowrap}
+.favorites-button>span{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:50%;background:#eee9dc;color:#101c2d;font-size:10px}
+.favorites-button.active,.favorites-button:hover{color:#a87948}
+.product-card-actions{position:absolute;z-index:3;top:12px;right:12px;display:flex;gap:8px}
+.product-action{width:38px;height:38px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.78);border-radius:50%;background:rgba(251,250,247,.94);color:#101c2d;box-shadow:0 3px 12px rgba(16,28,45,.16);cursor:pointer;transition:transform .2s ease,background .2s ease,color .2s ease}
+.product-action:hover{transform:translateY(-2px) scale(1.05);background:#101c2d;color:#fff}
+.favorite-action{font-size:23px;line-height:1}
+.favorite-action.is-favorite{background:#101c2d;color:#e8c77a;border-color:#e8c77a}
+.share-action svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.product-art .product-label{right:12px;top:58px}
+.share-toast{position:fixed;z-index:100;left:50%;bottom:28px;transform:translateX(-50%);padding:12px 18px;border:1px solid rgba(200,166,74,.55);border-radius:999px;background:#101c2d;color:#fbfaf7;box-shadow:0 8px 28px rgba(16,28,45,.24);font-size:12px;letter-spacing:.02em}
+@media(max-width:650px){
+ .header-actions{gap:8px}
+ .favorites-button{font-size:10px;gap:3px}
+ .favorites-button>span{min-width:18px;height:18px;font-size:9px}
+ .product-card-actions{top:8px;right:8px;gap:6px}
+ .product-action{width:33px;height:33px}
+ .favorite-action{font-size:20px}
+ .share-action svg{width:16px;height:16px}
+ .product-art .product-label{top:49px;right:8px;font-size:7px;padding:6px}
+ .share-toast{bottom:18px;max-width:calc(100vw - 32px);white-space:nowrap}
+}
