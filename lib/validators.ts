@@ -21,7 +21,7 @@ export const checkoutSchema = z.object({
   province: z.string().trim().min(2).max(80),
   postalCode: z.string().trim().max(20).optional(),
   customerNotes: z.string().trim().max(1000).optional(),
-  paymentMethod: z.enum(["COD", "BANK_TRANSFER"]),
+  paymentMethod: z.enum(["COD", "JAZZCASH", "BANK_TRANSFER"]),
   items: z.array(z.object({
     variantSku: z.string().min(2).max(100),
     quantity: z.number().int().min(1).max(10),
