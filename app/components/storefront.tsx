@@ -50,7 +50,6 @@ export default function Storefront({ initialProducts }: { initialProducts?: Stor
   const catalogue = initialProducts?.length ? initialProducts : products;
   const [activeCategory, setActiveCategory] = useState("All");
   const [activeSlide, setActiveSlide] = useState(0);
-  const [activeSlide, setActiveSlide] = useState(0);
   const [search, setSearch] = useState("");
   const [cart, setCart] = useState<CartLine[]>([]);
   const [cartReady, setCartReady] = useState(false);
