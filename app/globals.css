@@ -522,3 +522,13 @@ body{background:#fbfaf7;color:#101c2d}
 .floating-whatsapp{background:#25D366;color:#fff}
 .floating-call{background:#101c2d;color:#c8a64a}
 @media(max-width:650px){.floating-contact a{width:50px;height:50px}.floating-contact a svg{width:25px;height:25px}}
+
+
+/* Category collection tiles with full-bleed catalogue photography */
+.category-image-tile{min-height:220px;background-repeat:no-repeat;background-color:#e9e5da;background-size:400% 200%;isolation:isolate;color:#fffaf2}
+.category-image-tile::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,18,29,.08) 5%,rgba(10,18,29,.72) 100%);transition:background .3s ease}
+.category-image-tile:hover::before{background:linear-gradient(180deg,rgba(10,18,29,.02),rgba(10,18,29,.82))}
+.category-image-tile .tile-index{color:#f4dfaa}
+.category-image-tile .tile-name{max-width:85%;font-size:clamp(17px,1.7vw,23px);text-shadow:0 2px 12px rgba(0,0,0,.28)}
+.category-image-tile .tile-arrow{color:#f4dfaa}
+@media(max-width:650px){.category-image-tile{min-height:175px}.category-image-tile .tile-name{font-size:18px}}
