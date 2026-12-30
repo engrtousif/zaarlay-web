@@ -359,3 +359,82 @@ button { color: inherit; cursor: pointer; }
 .floating-whatsapp{background:#168b52;color:white}
 .floating-call{background:#49363c;color:#fffaf6}
 @media(max-width:600px){.floating-contact{right:12px;bottom:12px}.floating-contact a{min-width:102px;padding:11px 13px}}
+
+
+/* ZAARLAY signature identity — midnight navy, royal gold and warm ivory */
+:root {
+  --zaarlay-dusty-rose: #d8c38b;
+  --zaarlay-champagne-beige: #eee9dc;
+  --zaarlay-ivory: #fbfaf7;
+  --zaarlay-champagne-gold: #c8a64a;
+  --zaarlay-deep-plum: #101c2d;
+  --zaarlay-soft-sage: #d9d5c8;
+  --ink: #101c2d;
+  --paper: #fbfaf7;
+  --line: rgba(16, 28, 45, .14);
+}
+body { background: var(--paper); color: var(--ink); }
+::selection { background: #c8a64a; color: #101c2d; }
+.announcement { background: #101c2d; color: #fbfaf7; }
+.announcement span { color: #c8a64a; }
+.site-header { background: rgba(251,250,247,.96); backdrop-filter: blur(14px); }
+.brand-mark { display:flex; align-items:center; gap:0; letter-spacing:0; }
+.brand-mark img { display:block; width:218px; height:auto; max-height:64px; object-fit:contain; }
+.footer-brand .brand-mark img { width:265px; filter: brightness(0) invert(1); opacity:.96; }
+.checkout-header .brand-mark img { width:200px; }
+.hero { background: radial-gradient(ellipse at 80% 44%, rgba(200,166,74,.09), transparent 42%), #fbfaf7; }
+.hero h1 em,.story-copy h2 em,.promise-banner h2 em { color:#b18d36; }
+.hero-art { background:linear-gradient(145deg,#f5f1e6,#e9e1cd 55%,#d7c28b); border:1px solid rgba(200,166,74,.45); box-shadow:0 24px 65px rgba(16,28,45,.10); }
+.art-orbit { border-color:rgba(16,28,45,.28); animation:zaarlay-orbit 24s linear infinite; }
+.orbit-two { animation-direction:reverse; animation-duration:31s; }
+.art-sun { background:radial-gradient(circle at 35% 30%,#fffdf5,#d8c38b 72%); box-shadow:0 25px 70px rgba(16,28,45,.15); animation:zaarlay-breathe 5s ease-in-out infinite; }
+.art-ribbon { border-color:rgba(16,28,45,.55); animation:zaarlay-drift 7s ease-in-out infinite; }
+.ribbon-two { animation-delay:-3.5s; }
+.art-caption { color:#101c2d; }
+.art-number { color:#101c2d; }
+.hero-emblem { position:absolute; z-index:2; left:50%; top:43%; width:112px; aspect-ratio:1; transform:translate(-50%,-50%); display:grid; place-items:center; border:2px solid #c8a64a; clip-path:polygon(50% 0,94% 25%,94% 75%,50% 100%,6% 75%,6% 25%); color:#101c2d; background:rgba(251,250,247,.45); }
+.hero-emblem span { font:italic 76px/1 Georgia,serif; }
+.benefit-strip { background:#eee9dc; }
+.benefit-strip>div>span { color:#b18d36; }
+.category-tile { border:1px solid rgba(16,28,45,.08); }
+.tile-1,.tile-5 { background:#e8e0cc; }.tile-2,.tile-6 { background:#f0ece2; }.tile-3,.tile-7 { background:#d8d8ce; }.tile-4 { background:#e2d6b8; }
+.category-tile:hover { box-shadow:0 14px 28px rgba(16,28,45,.10); }
+.shop-section { background:#f0eee7; }
+.filter-chip.active { background:#101c2d; border-color:#101c2d; }
+.product-art { background-color:#e9e5da; }
+.story-art { background:linear-gradient(145deg,#f0ece2,#e1d6b9); }
+.story-circle { border-color:#c8a64a; }
+.story-circle:before,.story-circle:after { border-color:rgba(200,166,74,.7); }
+.story-circle span { color:#101c2d; }
+.promise-banner { background:linear-gradient(120deg,#e8e0cc,#d6c28e); }
+.promise-banner .eyebrow { color:#6f5b2b; }
+.button-primary,.button-light,.empty-state button,.empty-cart button,.cart-summary>button,.cart-checkout-link,.checkout-submit,.track-order-form button { background:#101c2d; }
+.button-primary span,.button-light span { color:#c8a64a; }
+.site-footer { background:#101c2d; }
+.footer-main h4 { color:#d8bd70; }
+.footer-brand>span { color:#d8cda9; }
+.main-nav a,.text-link,.filter-chip,.product-bottom button { transition:color .25s ease,border-color .25s ease; }
+.button-primary,.button-light,.cart-checkout-link { transition:transform .25s ease,box-shadow .25s ease,background .25s ease; }
+.button-primary:hover,.button-light:hover,.cart-checkout-link:hover { transform:translateY(-3px); box-shadow:0 10px 24px rgba(16,28,45,.18); background:#1b304b; }
+.product-card { transition:transform .35s ease; }
+.product-card:hover { transform:translateY(-6px); }
+.product-card:hover .product-art { box-shadow:0 14px 28px rgba(16,28,45,.10); }
+.category-tile,.product-art { transition:transform .35s ease,box-shadow .35s ease; }
+.hero-copy { animation:zaarlay-rise .85s both; }
+.hero-art { animation:zaarlay-rise 1s .12s both; }
+.story-art,.story-copy { animation:zaarlay-rise .8s both; }
+@keyframes zaarlay-rise { from { opacity:0; transform:translateY(22px); } to { opacity:1; transform:translateY(0); } }
+@keyframes zaarlay-orbit { from { rotate:0deg; } to { rotate:360deg; } }
+@keyframes zaarlay-breathe { 0%,100% { transform:scale(1); } 50% { transform:scale(1.045); } }
+@keyframes zaarlay-drift { 0%,100% { translate:0 0; } 50% { translate:0 -10px; } }
+:focus-visible { outline:2px solid #c8a64a; outline-offset:4px; }
+@media(max-width:650px) {
+ .brand-mark img { width:166px; max-height:50px; }
+ .footer-brand .brand-mark img { width:230px; }
+ .checkout-header .brand-mark img { width:165px; }
+ .hero-emblem { width:90px; }
+ .hero-emblem span { font-size:60px; }
+}
+@media(prefers-reduced-motion:reduce) {
+ *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; }
+}
