@@ -16,6 +16,7 @@ export const checkoutSchema = z.object({
   customerName: z.string().trim().min(2).max(100),
   customerPhone: pakistanPhoneSchema,
   customerEmail: z.string().trim().email().optional().or(z.literal("")),
+  textMarketingOptIn: z.boolean().default(false),
   shippingAddress: z.string().trim().min(8).max(500),
   city: z.string().trim().min(2).max(80),
   province: z.string().trim().min(2).max(80),
