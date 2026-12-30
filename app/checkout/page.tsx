@@ -1,4 +1,3 @@
-import { redirect } from "next/navigation";
 import CheckoutForm from "./checkout-form";
 
 export const metadata = { title: "Checkout | ZAARLAY Pakistan" };
