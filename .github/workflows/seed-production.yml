@@ -12,6 +12,8 @@ jobs:
   seed:
     if: ${{ inputs.confirm == 'SEED' }}
     runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -25,5 +27,3 @@ jobs:
         run: npx prisma generate
       - name: Seed production catalogue
         run: npx tsx prisma/seed.ts
-        env:
-          DATABASE_URL: ${{ secrets.DATABASE_URL }}
