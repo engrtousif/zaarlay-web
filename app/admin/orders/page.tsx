@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import AdminShell from "../admin-shell";
 import { getAdminSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import OrderStatusControl from "./status-control";
@@ -14,9 +15,8 @@ export default async function AdminOrdersPage() {
     take: 100,
   });
 
-  return <main className="admin-shell">
-    <header className="admin-topbar"><a className="brand-mark" href="/"><span className="brand-z">Z</span><span>ZAARLAY</span></a><div><a href="/admin">Dashboard</a><a href="/admin/products">Products</a><span>{admin.name}</span></div></header>
-    <section className="admin-content">
+  return <AdminShell adminName={admin.name}>
+    <section className="admin-page-content">
       <p className="eyebrow">FULFILMENT</p><h1>Orders</h1><p className="admin-muted">Latest 100 orders. Status changes follow the store's fulfilment workflow.</p>
       {orders.length === 0 ? <div className="admin-panel"><p>No orders have been placed yet.</p></div> : <div className="admin-order-list">{orders.map((order) => <article className="admin-order-card" key={order.id}>
         <div className="admin-order-head"><div><strong>{order.orderNumber}</strong><span>{order.createdAt.toLocaleString("en-PK")}</span></div><b>Rs. {order.total.toLocaleString("en-PK")}</b></div>
@@ -25,5 +25,5 @@ export default async function AdminOrdersPage() {
         <OrderStatusControl id={order.id} status={order.status} courierName={order.courierName} trackingNumber={order.trackingNumber} />
       </article>)}</div>}
     </section>
-  </main>;
+  </AdminShell>;
 }
