@@ -561,7 +561,7 @@ body{background:#fbfaf7;color:#101c2d}
 
 /* Catalogue imports use real, individually loaded product photography. */
 .category-image-tile{position:relative;overflow:hidden;background-size:cover;background-position:center}
-.category-image-tile .category-tile-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;transition:transform .5s ease}
+.category-image-tile .category-tile-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;transition:transform .5s ease}.category-image-tile .tile-index,.category-image-tile .tile-name,.category-image-tile .tile-arrow{position:relative;z-index:1}
 .category-image-tile:hover .category-tile-image{transform:scale(1.04)}
 .product-art{background-size:cover;background-position:center}
 .product-card-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
