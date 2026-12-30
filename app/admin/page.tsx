@@ -18,7 +18,7 @@ export default async function AdminDashboardPage() {
   ]);
 
   return <main className="admin-shell">
-    <header className="admin-topbar"><a className="brand-mark" href="/"><span className="brand-v">V</span><span>VELORA</span></a><div><span>Signed in as {admin.name}</span><AdminLogout /></div></header>
+    <header className="admin-topbar"><a className="brand-mark" href="/"><span className="brand-v">V</span><span>ZAARLAY</span></a><div><span>Signed in as {admin.name}</span><AdminLogout /></div></header>
     <section className="admin-content">
       <p className="eyebrow">STORE OVERVIEW</p><h1>Good to see you.</h1><p className="admin-muted">Your store at a glance. All amounts are shown in PKR.</p>
       <div className="admin-stats">

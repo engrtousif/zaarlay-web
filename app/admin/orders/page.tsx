@@ -15,7 +15,7 @@ export default async function AdminOrdersPage() {
   });
 
   return <main className="admin-shell">
-    <header className="admin-topbar"><a className="brand-mark" href="/"><span className="brand-v">V</span><span>VELORA</span></a><div><a href="/admin">Dashboard</a><a href="/admin/products">Products</a><span>{admin.name}</span></div></header>
+    <header className="admin-topbar"><a className="brand-mark" href="/"><span className="brand-v">V</span><span>ZAARLAY</span></a><div><a href="/admin">Dashboard</a><a href="/admin/products">Products</a><span>{admin.name}</span></div></header>
     <section className="admin-content">
       <p className="eyebrow">FULFILMENT</p><h1>Orders</h1><p className="admin-muted">Latest 100 orders. Status changes follow the store's fulfilment workflow.</p>
       {orders.length === 0 ? <div className="admin-panel"><p>No orders have been placed yet.</p></div> : <div className="admin-order-list">{orders.map((order) => <article className="admin-order-card" key={order.id}>

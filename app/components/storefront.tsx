@@ -37,7 +37,7 @@ const products: Product[] = [
 const money = (value: number) => new Intl.NumberFormat("en-PK", { maximumFractionDigits: 0 }).format(value);
 
 function BrandMark() {
-  return <a className="brand-mark" href="#" aria-label="VELORA home"><span className="brand-v">V</span><span>VELORA</span></a>;
+  return <a className="brand-mark" href="#" aria-label="ZAARLAY home"><span className="brand-v">V</span><span>ZAARLAY</span></a>;
 }
 
 export default function Storefront({ initialProducts }: { initialProducts?: StoreProduct[] }) {
@@ -65,20 +65,20 @@ export default function Storefront({ initialProducts }: { initialProducts?: Stor
 
   useEffect(() => {
     try {
-      const saved = window.localStorage.getItem("velora-cart");
+      const saved = window.localStorage.getItem("zaarlay-cart");
       if (saved) {
         const parsed: unknown = JSON.parse(saved);
         if (Array.isArray(parsed)) setCart(parsed as CartLine[]);
       }
     } catch {
-      window.localStorage.removeItem("velora-cart");
+      window.localStorage.removeItem("zaarlay-cart");
     } finally {
       setCartReady(true);
     }
   }, []);
 
   useEffect(() => {
-    if (cartReady) window.localStorage.setItem("velora-cart", JSON.stringify(cart));
+    if (cartReady) window.localStorage.setItem("zaarlay-cart", JSON.stringify(cart));
   }, [cart, cartReady]);
 
   const cartTotal = cart.reduce((total, line) => total + line.product.price * line.quantity, 0);
@@ -106,7 +106,7 @@ export default function Storefront({ initialProducts }: { initialProducts?: Stor
 
   return (
     <main>
-      <div className="announcement">Welcome to VELORA <span>✦</span> Free delivery on orders above Rs. {money(freeShippingThreshold)}</div>
+      <div className="announcement">Welcome to ZAARLAY <span>✦</span> Free delivery on orders above Rs. {money(freeShippingThreshold)}</div>
       <header className="site-header">
         <button className="mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu">☰</button>
         <BrandMark />
@@ -126,20 +126,20 @@ export default function Storefront({ initialProducts }: { initialProducts?: Stor
         <div className="hero-copy">
           <p className="eyebrow">A LITTLE MORE YOU, EVERY DAY</p>
           <h1>Feel beautiful.<br /><em>Feel confident.</em></h1>
-          <p className="hero-description">Discover everyday comfort, timeless elegance and confidence with VELORA. Thoughtfully chosen essentials, made to feel like you.</p>
+          <p className="hero-description">Discover everyday comfort, timeless elegance and confidence with ZAARLAY. Thoughtfully chosen essentials, made to feel like you.</p>
           <div className="hero-buttons"><a className="button-primary" href="#shop">SHOP THE COLLECTION <span>↗</span></a><a className="text-link" href="#story">Discover our story</a></div>
           <p className="urdu-line">خوبصورتی بھی، اعتماد بھی۔</p>
         </div>
-        <div className="hero-art" aria-label="Abstract VELORA brand artwork">
+        <div className="hero-art" aria-label="Abstract ZAARLAY brand artwork">
           <div className="art-orbit orbit-one" /><div className="art-orbit orbit-two" />
           <div className="art-sun" /><div className="art-ribbon ribbon-one" /><div className="art-ribbon ribbon-two" />
-          <div className="art-caption"><span>THE VELORA EDIT</span><strong>Comfort<br />in every detail.</strong></div>
+          <div className="art-caption"><span>THE ZAARLAY EDIT</span><strong>Comfort<br />in every detail.</strong></div>
           <span className="art-number">01 / 07</span>
         </div>
         <div className="hero-bottom"><span>DESIGNED FOR EVERYDAY CONFIDENCE</span><span>SCROLL TO EXPLORE ↓</span></div>
       </section>
 
-      <section className="benefit-strip" aria-label="VELORA benefits">
+      <section className="benefit-strip" aria-label="ZAARLAY benefits">
         <div><span>✳</span><p><strong>Comfort first</strong><small>Made for your everyday</small></p></div>
         <div><span>◇</span><p><strong>Thoughtful quality</strong><small>Details that matter</small></p></div>
         <div><span>♡</span><p><strong>Discreet delivery</strong><small>Your privacy matters</small></p></div>
@@ -155,34 +155,34 @@ export default function Storefront({ initialProducts }: { initialProducts?: Stor
 
       <section className="shop-section" id="shop">
         <div className="section-wrap">
-          <div className="section-heading shop-heading"><div><p className="eyebrow">THE VELORA EDIT</p><h2>Made to feel wonderful</h2></div><p>Explore our considered collection of comfort-led essentials.</p></div>
+          <div className="section-heading shop-heading"><div><p className="eyebrow">THE ZAARLAY EDIT</p><h2>Made to feel wonderful</h2></div><p>Explore our considered collection of comfort-led essentials.</p></div>
           <div className="filter-row"><div className="category-filters">{categories.map((category) => <button key={category} className={activeCategory === category ? "filter-chip active" : "filter-chip"} onClick={() => setActiveCategory(category)}>{category}</button>)}</div><span className="result-count">{visibleProducts.length} pieces</span></div>
           <div className="product-grid">
             {visibleProducts.map((product, index) => <article className="product-card" key={product.id}>
-              <div className={`product-art product-${product.tone.trim()}`} style={product.imageUrl ? { backgroundImage: `url("${product.imageUrl}")`, backgroundPosition: "center", backgroundSize: "cover" } : { backgroundImage: "url(/velora-product-catalog.webp)", backgroundPosition: product.imagePosition, backgroundSize: "400% 200%" }}><span className="product-number">V / 0{index + 1}</span>{product.label && <span className="product-label">{product.label}</span>}</div>
+              <div className={`product-art product-${product.tone.trim()}`} style={product.imageUrl ? { backgroundImage: `url("${product.imageUrl}")`, backgroundPosition: "center", backgroundSize: "cover" } : { backgroundImage: "url(/zaarlay-product-catalog.webp)", backgroundPosition: product.imagePosition, backgroundSize: "400% 200%" }}><span className="product-number">V / 0{index + 1}</span>{product.label && <span className="product-label">{product.label}</span>}</div>
               <div className="product-info"><div><p className="product-category">{product.category}</p><h3>{product.name}</h3></div><div className="product-price-wrap"><strong className="product-price">Rs. {money(product.price)}</strong>{product.compareAtPrice && product.compareAtPrice > product.price && <><del className="product-original-price">Rs. {money(product.compareAtPrice)}</del><span className="product-discount">{Math.round((1 - product.price / product.compareAtPrice) * 100)}% OFF</span></>}</div></div>
               <p className="product-description">{product.description}</p>
               <div className="product-bottom"><span>{product.sizes.join(" · ")}</span><button onClick={() => { setSelectedProduct(product); setSelectedSize(product.sizes[0]); setSelectedColor(product.colors[0]); }}>SELECT OPTIONS <span>＋</span></button></div>
             </article>)}
           </div>
           {visibleProducts.length === 0 && <div className="empty-state"><h3>No pieces found</h3><p>Try another search or collection.</p><button onClick={() => { setSearch(""); setActiveCategory("All"); }}>Clear filters</button></div>}
-          <p className="catalogue-note">Product visuals are VELORA concept catalogue images. Please confirm that the actual supplier items match before accepting customer orders.</p>
+          <p className="catalogue-note">Product visuals are ZAARLAY concept catalogue images. Please confirm that the actual supplier items match before accepting customer orders.</p>
         </div>
       </section>
 
       <section className="story-section section-wrap" id="story">
         <div className="story-art"><div className="story-circle"><span>V</span></div><p>SOFTNESS IS A STATEMENT.</p></div>
-        <div className="story-copy"><p className="eyebrow">A NOTE FROM VELORA</p><h2>Confidence begins<br /><em>with comfort.</em></h2><p>We believe every woman deserves to feel comfortable, considered and confident — in her own way, every day. VELORA brings together thoughtful essentials and understated elegance, with a focus on the details that make a difference.</p><a href="#shop" className="text-link">Explore the collection ↗</a></div>
+        <div className="story-copy"><p className="eyebrow">A NOTE FROM ZAARLAY</p><h2>Confidence begins<br /><em>with comfort.</em></h2><p>We believe every woman deserves to feel comfortable, considered and confident — in her own way, every day. ZAARLAY brings together thoughtful essentials and understated elegance, with a focus on the details that make a difference.</p><a href="#shop" className="text-link">Explore the collection ↗</a></div>
       </section>
 
-      <section className="promise-banner"><p className="eyebrow">YOUR COMFORT. YOUR CONFIDENCE.</p><h2>Your everyday,<br /><em>elevated.</em></h2><a href="#shop" className="button-light">SHOP VELORA <span>↗</span></a></section>
+      <section className="promise-banner"><p className="eyebrow">YOUR COMFORT. YOUR CONFIDENCE.</p><h2>Your everyday,<br /><em>elevated.</em></h2><a href="#shop" className="button-light">SHOP ZAARLAY <span>↗</span></a></section>
 
-      <section className="newsletter section-wrap"><div><p className="eyebrow">A LITTLE LOVE IN YOUR INBOX</p><h2>Join the VELORA family</h2><p>Be the first to discover new arrivals, thoughtful edits and special offers.</p></div><form onSubmit={(event) => event.preventDefault()} className="newsletter-form"><label htmlFor="newsletter-email">Your email address</label><div><input id="newsletter-email" type="email" placeholder="Coming soon" disabled /><button type="submit" aria-label="Newsletter sign-up coming soon" disabled>COMING SOON</button></div><small>Newsletter sign-up will be enabled when the store backend is connected.</small></form></section>
+      <section className="newsletter section-wrap"><div><p className="eyebrow">A LITTLE LOVE IN YOUR INBOX</p><h2>Join the ZAARLAY family</h2><p>Be the first to discover new arrivals, thoughtful edits and special offers.</p></div><form onSubmit={(event) => event.preventDefault()} className="newsletter-form"><label htmlFor="newsletter-email">Your email address</label><div><input id="newsletter-email" type="email" placeholder="Coming soon" disabled /><button type="submit" aria-label="Newsletter sign-up coming soon" disabled>COMING SOON</button></div><small>Newsletter sign-up will be enabled when the store backend is connected.</small></form></section>
 
-      <footer className="site-footer" id="footer"><div className="footer-main"><div className="footer-brand"><BrandMark /><p>Feel Beautiful. Feel Confident.</p><span>خوبصورتی بھی، اعتماد بھی۔</span></div><div><h4>EXPLORE</h4><a href="#shop">Shop all</a><a href="#shop">New arrivals</a><a href="#story">Our story</a></div><div><h4>HELP & INFO</h4><a href="/faq">FAQs</a><a href="/size-guide">Size guide</a><a href="/shipping">Shipping & delivery</a><a href="/returns">Returns & exchange</a><a href="/track-order">Track order</a><a href="/privacy">Privacy policy</a><a href="/terms">Terms & conditions</a></div><div><h4>GET IN TOUCH</h4><a href="/contact">Contact VELORA</a><p>Pakistan · PKR</p></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} VELORA. All rights reserved.</span><span>MADE WITH CARE · PAKISTAN</span></div></footer>
+      <footer className="site-footer" id="footer"><div className="footer-main"><div className="footer-brand"><BrandMark /><p>Feel Beautiful. Feel Confident.</p><span>خوبصورتی بھی، اعتماد بھی۔</span></div><div><h4>EXPLORE</h4><a href="#shop">Shop all</a><a href="#shop">New arrivals</a><a href="#story">Our story</a></div><div><h4>HELP & INFO</h4><a href="/faq">FAQs</a><a href="/size-guide">Size guide</a><a href="/shipping">Shipping & delivery</a><a href="/returns">Returns & exchange</a><a href="/track-order">Track order</a><a href="/privacy">Privacy policy</a><a href="/terms">Terms & conditions</a></div><div><h4>GET IN TOUCH</h4><a href="/contact">Contact ZAARLAY</a><p>Pakistan · PKR</p></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} ZAARLAY. All rights reserved.</span><span>MADE WITH CARE · PAKISTAN</span></div></footer>
 
-      {selectedProduct && <div className="drawer-backdrop options-backdrop" onClick={() => setSelectedProduct(null)}><section className="options-modal" onClick={(event) => event.stopPropagation()} aria-label="Choose product options"><div className="drawer-heading"><div><p className="eyebrow">MAKE IT YOURS</p><h2>{selectedProduct.name}</h2></div><button onClick={() => setSelectedProduct(null)} aria-label="Close options">×</button></div><div className="product-detail-photo" style={selectedProduct.imageUrl ? { backgroundImage: `url("${selectedProduct.imageUrl}")`, backgroundSize: "contain", backgroundPosition: "center", backgroundRepeat: "no-repeat" } : { backgroundImage: "url('/velora-product-catalog.webp')", backgroundSize: "400% 200%", backgroundPosition: selectedProduct.imagePosition }} aria-label={selectedProduct.name + " product photograph"} /><p className="product-description">{selectedProduct.description}</p><label>Choose size</label><div className="option-pills">{selectedProduct.sizes.map((size) => <button key={size} className={selectedSize === size ? "chosen" : ""} onClick={() => setSelectedSize(size)}>{size}</button>)}</div><label>Choose colour</label><div className="option-pills">{selectedProduct.colors.map((color) => <button key={color} className={selectedColor === color ? "chosen" : ""} onClick={() => setSelectedColor(color)}>{color}</button>)}</div><div className="option-price">Rs. {money(selectedProduct.price)}{selectedProduct.compareAtPrice && selectedProduct.compareAtPrice > selectedProduct.price && <><del className="product-original-price">Rs. {money(selectedProduct.compareAtPrice)}</del><span className="product-discount">{Math.round((1 - selectedProduct.price / selectedProduct.compareAtPrice) * 100)}% OFF</span></>}</div><button className="button-primary option-add" onClick={addSelectedProduct}>ADD TO BAG <span>＋</span></button><small className="catalogue-note">Final availability is confirmed against live inventory at checkout.</small></section></div>}
-      {cartOpen && <div className="drawer-backdrop" onClick={() => setCartOpen(false)}><aside className="cart-drawer" onClick={(event) => event.stopPropagation()} aria-label="Shopping bag"><div className="drawer-heading"><div><p className="eyebrow">YOUR SELECTION</p><h2>Shopping bag ({cart.length})</h2></div><button onClick={() => setCartOpen(false)} aria-label="Close bag">×</button></div>{cart.length === 0 ? <div className="empty-cart"><span>♡</span><h3>Your bag is waiting</h3><p>Explore the collection and find your new favourites.</p><button onClick={() => setCartOpen(false)}>CONTINUE SHOPPING</button></div> : <><div className="cart-items">{cart.map((line, index) => <div className="cart-item" key={`${line.variantSku}-${index}`}><div className={`cart-thumb product-${line.product.tone.trim()}`} style={line.product.imageUrl ? { backgroundImage: `url("${line.product.imageUrl}")`, backgroundSize: "cover", backgroundPosition: "center" } : { backgroundImage: "url('/velora-product-catalog.webp')", backgroundSize: "400% 200%", backgroundPosition: line.product.imagePosition }} /><div><strong>{line.product.name}</strong><small>{line.size} · {line.color} · Qty {line.quantity}</small><b>Rs. {money(line.product.price * line.quantity)}</b></div><button aria-label="Remove item" onClick={() => setCart((items) => items.filter((_, itemIndex) => itemIndex !== index))}>×</button></div>)}</div><div className="cart-summary"><div><span>Subtotal</span><strong>Rs. {money(cartTotal)}</strong></div><small>Delivery charges calculated at checkout.</small><a className="cart-checkout-link" href="/checkout">CONTINUE TO CHECKOUT ↗</a><p>Final stock and pricing are checked securely before an order is accepted.</p></div></>}</aside></div>}
+      {selectedProduct && <div className="drawer-backdrop options-backdrop" onClick={() => setSelectedProduct(null)}><section className="options-modal" onClick={(event) => event.stopPropagation()} aria-label="Choose product options"><div className="drawer-heading"><div><p className="eyebrow">MAKE IT YOURS</p><h2>{selectedProduct.name}</h2></div><button onClick={() => setSelectedProduct(null)} aria-label="Close options">×</button></div><div className="product-detail-photo" style={selectedProduct.imageUrl ? { backgroundImage: `url("${selectedProduct.imageUrl}")`, backgroundSize: "contain", backgroundPosition: "center", backgroundRepeat: "no-repeat" } : { backgroundImage: "url('/zaarlay-product-catalog.webp')", backgroundSize: "400% 200%", backgroundPosition: selectedProduct.imagePosition }} aria-label={selectedProduct.name + " product photograph"} /><p className="product-description">{selectedProduct.description}</p><label>Choose size</label><div className="option-pills">{selectedProduct.sizes.map((size) => <button key={size} className={selectedSize === size ? "chosen" : ""} onClick={() => setSelectedSize(size)}>{size}</button>)}</div><label>Choose colour</label><div className="option-pills">{selectedProduct.colors.map((color) => <button key={color} className={selectedColor === color ? "chosen" : ""} onClick={() => setSelectedColor(color)}>{color}</button>)}</div><div className="option-price">Rs. {money(selectedProduct.price)}{selectedProduct.compareAtPrice && selectedProduct.compareAtPrice > selectedProduct.price && <><del className="product-original-price">Rs. {money(selectedProduct.compareAtPrice)}</del><span className="product-discount">{Math.round((1 - selectedProduct.price / selectedProduct.compareAtPrice) * 100)}% OFF</span></>}</div><button className="button-primary option-add" onClick={addSelectedProduct}>ADD TO BAG <span>＋</span></button><small className="catalogue-note">Final availability is confirmed against live inventory at checkout.</small></section></div>}
+      {cartOpen && <div className="drawer-backdrop" onClick={() => setCartOpen(false)}><aside className="cart-drawer" onClick={(event) => event.stopPropagation()} aria-label="Shopping bag"><div className="drawer-heading"><div><p className="eyebrow">YOUR SELECTION</p><h2>Shopping bag ({cart.length})</h2></div><button onClick={() => setCartOpen(false)} aria-label="Close bag">×</button></div>{cart.length === 0 ? <div className="empty-cart"><span>♡</span><h3>Your bag is waiting</h3><p>Explore the collection and find your new favourites.</p><button onClick={() => setCartOpen(false)}>CONTINUE SHOPPING</button></div> : <><div className="cart-items">{cart.map((line, index) => <div className="cart-item" key={`${line.variantSku}-${index}`}><div className={`cart-thumb product-${line.product.tone.trim()}`} style={line.product.imageUrl ? { backgroundImage: `url("${line.product.imageUrl}")`, backgroundSize: "cover", backgroundPosition: "center" } : { backgroundImage: "url('/zaarlay-product-catalog.webp')", backgroundSize: "400% 200%", backgroundPosition: line.product.imagePosition }} /><div><strong>{line.product.name}</strong><small>{line.size} · {line.color} · Qty {line.quantity}</small><b>Rs. {money(line.product.price * line.quantity)}</b></div><button aria-label="Remove item" onClick={() => setCart((items) => items.filter((_, itemIndex) => itemIndex !== index))}>×</button></div>)}</div><div className="cart-summary"><div><span>Subtotal</span><strong>Rs. {money(cartTotal)}</strong></div><small>Delivery charges calculated at checkout.</small><a className="cart-checkout-link" href="/checkout">CONTINUE TO CHECKOUT ↗</a><p>Final stock and pricing are checked securely before an order is accepted.</p></div></>}</aside></div>}
     </main>
   );
 }

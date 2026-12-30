@@ -8,9 +8,9 @@ export default function InfoPage({ eyebrow, title, intro, sections, draft = fals
   draft?: boolean;
 }) {
   return <main className="info-page">
-    <header className="checkout-header"><a className="brand-mark" href="/"><span className="brand-v">V</span><span>VELORA</span></a><a href="/">← Back to store</a></header>
+    <header className="checkout-header"><a className="brand-mark" href="/"><span className="brand-v">V</span><span>ZAARLAY</span></a><a href="/">← Back to store</a></header>
     <section className="info-hero"><p className="eyebrow">{eyebrow}</p><h1>{title}</h1><p>{intro}</p>{draft && <span className="info-draft">OWNER REVIEW REQUIRED BEFORE PRODUCTION LAUNCH</span>}</section>
     <div className="info-sections">{sections.map((section) => <section key={section.heading}><h2>{section.heading}</h2>{section.body.map((paragraph, index) => <p key={index}>{paragraph}</p>)}</section>)}</div>
-    <footer className="info-footer"><a href="/">VELORA</a><span>Feel Beautiful. Feel Confident.</span><a href="/contact">Contact us</a></footer>
+    <footer className="info-footer"><a href="/">ZAARLAY</a><span>Feel Beautiful. Feel Confident.</span><a href="/contact">Contact us</a></footer>
   </main>;
 }

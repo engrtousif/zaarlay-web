@@ -1,6 +1,6 @@
-# VELORA Web
+# ZAARLAY Web
 
-Single-vendor e-commerce website for VELORA, serving customers across Pakistan.
+Single-vendor e-commerce website for ZAARLAY, serving customers across Pakistan.
 
 ## Stack
 - Next.js 16 App Router, React 19 and TypeScript

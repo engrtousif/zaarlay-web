@@ -34,7 +34,7 @@ export async function GET() {
     return new NextResponse(content, {
       headers: {
         "Content-Type": "text/csv; charset=utf-8",
-        "Content-Disposition": 'attachment; filename="velora-orders.csv"',
+        "Content-Disposition": 'attachment; filename="zaarlay-orders.csv"',
         "Cache-Control": "no-store",
       },
     });

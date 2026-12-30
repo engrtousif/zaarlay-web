@@ -1,6 +1,6 @@
 import InfoPage from "@/app/components/info-page";
 
-export const metadata = { title: "Terms & Conditions | VELORA" };
+export const metadata = { title: "Terms & Conditions | ZAARLAY" };
 
 export default function TermsPage() {
   return <InfoPage eyebrow="STORE TERMS" title="Clear expectations, better shopping." intro="These terms are a working draft and are not the final terms of sale." draft sections={[

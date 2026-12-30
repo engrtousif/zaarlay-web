@@ -38,13 +38,13 @@ export default function CheckoutForm() {
 
   useEffect(() => {
     try {
-      const saved = window.localStorage.getItem("velora-cart");
+      const saved = window.localStorage.getItem("zaarlay-cart");
       if (saved) {
         const parsed: unknown = JSON.parse(saved);
         if (Array.isArray(parsed)) setCart(parsed as CartLine[]);
       }
     } catch {
-      window.localStorage.removeItem("velora-cart");
+      window.localStorage.removeItem("zaarlay-cart");
     } finally { setReady(true); }
   }, []);
 
@@ -69,15 +69,15 @@ export default function CheckoutForm() {
       if (!response.ok) throw new Error(result.error || "Your order could not be placed.");
       setPlaced({ orderNumber: result.order.orderNumber, total: result.order.total });
       setCart([]);
-      window.localStorage.removeItem("velora-cart");
+      window.localStorage.removeItem("zaarlay-cart");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Your order could not be placed. Please try again.");
     } finally { setBusy(false); }
   }
 
   if (!ready) return <div className="checkout-empty">Preparing your bag…</div>;
-  if (placed) return <section className="order-success"><span>✓</span><p className="eyebrow">ORDER RECEIVED</p><h1>Thank you.</h1><p>Your VELORA order has been placed. Our team will confirm your Cash on Delivery order.</p><div><small>ORDER NUMBER</small><strong>{placed.orderNumber}</strong><small>ORDER TOTAL</small><strong>Rs. {money(placed.total)}</strong></div><a className="button-primary" href={"https://wa.me/923196642960?text=" + encodeURIComponent("Assalam-o-Alaikum, I placed VELORA order " + placed.orderNumber + ". Please confirm my order.")} target="_blank" rel="noopener noreferrer">CONFIRM ON WHATSAPP ↗</a><a className="text-link" href="/">BACK TO VELORA</a></section>;
-  if (cart.length === 0) return <section className="checkout-empty"><p className="eyebrow">YOUR BAG IS EMPTY</p><h1>Nothing here just yet.</h1><p>Explore the VELORA collection and add your favourites.</p><a className="button-primary" href="/#shop">SHOP THE COLLECTION ↗</a></section>;
+  if (placed) return <section className="order-success"><span>✓</span><p className="eyebrow">ORDER RECEIVED</p><h1>Thank you.</h1><p>Your ZAARLAY order has been placed. Our team will confirm your Cash on Delivery order.</p><div><small>ORDER NUMBER</small><strong>{placed.orderNumber}</strong><small>ORDER TOTAL</small><strong>Rs. {money(placed.total)}</strong></div><a className="button-primary" href={"https://wa.me/923196642960?text=" + encodeURIComponent("Assalam-o-Alaikum, I placed ZAARLAY order " + placed.orderNumber + ". Please confirm my order.")} target="_blank" rel="noopener noreferrer">CONFIRM ON WHATSAPP ↗</a><a className="text-link" href="/">BACK TO ZAARLAY</a></section>;
+  if (cart.length === 0) return <section className="checkout-empty"><p className="eyebrow">YOUR BAG IS EMPTY</p><h1>Nothing here just yet.</h1><p>Explore the ZAARLAY collection and add your favourites.</p><a className="button-primary" href="/#shop">SHOP THE COLLECTION ↗</a></section>;
 
   return <div className="checkout-layout">
     <section className="checkout-form-wrap"><p className="eyebrow">A FEW DETAILS</p><h1>Checkout</h1><p className="checkout-muted">Complete your delivery details. We currently accept Cash on Delivery.</p>
@@ -92,7 +92,7 @@ export default function CheckoutForm() {
         <label>Postal code <span>(optional)</span><input value={form.postalCode} onChange={(e) => change("postalCode", e.target.value)} /></label>
         <label>Order notes <span>(optional)</span><textarea maxLength={1000} value={form.customerNotes} onChange={(e) => change("customerNotes", e.target.value)} /></label>
         <div className="payment-choice"><span>PAYMENT METHOD</span><strong>Cash on Delivery</strong><small>Pay in cash when your parcel arrives.</small></div>
-        {!ordersEnabled && <p className="checkout-notice">Online ordering is not open yet. This is currently a VELORA preview; please check back when the store launch is announced.</p>}
+        {!ordersEnabled && <p className="checkout-notice">Online ordering is not open yet. This is currently a ZAARLAY preview; please check back when the store launch is announced.</p>}
         {error && <p className="checkout-error" role="alert">{error}</p>}
         <button className="checkout-submit" type="submit" disabled={busy || !ordersEnabled}>{busy ? "PLACING YOUR ORDER…" : ordersEnabled ? "PLACE ORDER · RS. " + money(subtotal + shipping) : "ORDERS NOT OPEN YET"}</button>
         <p className="checkout-privacy">Your details are used only to process and deliver this order.</p>

@@ -17,7 +17,7 @@ export async function POST() {
   }
 
   const timestamp = Math.floor(Date.now() / 1000);
-  const folder = "velora/products";
+  const folder = "zaarlay/products";
   const signature = createHash("sha1")
     .update("folder=" + folder + "&timestamp=" + timestamp + apiSecret)
     .digest("hex");

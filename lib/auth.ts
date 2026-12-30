@@ -2,7 +2,7 @@ import { jwtVerify, SignJWT } from "jose";
 import { cookies } from "next/headers";
 import { prisma } from "@/lib/prisma";
 
-const COOKIE_NAME = "velora_admin_session";
+const COOKIE_NAME = "zaarlay_admin_session";
 const SESSION_SECONDS = 60 * 60 * 8;
 
 function getSecret() {

@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 
 export default function AdminSetupPage() {
   const router = useRouter();
-  const [name, setName] = useState("VELORA Admin");
+  const [name, setName] = useState("ZAARLAY Admin");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -40,7 +40,7 @@ export default function AdminSetupPage() {
   return (
     <main style={{ minHeight: "100vh", display: "grid", placeItems: "center", padding: 24, background: "#f7f4f0" }}>
       <form onSubmit={submit} style={{ width: "100%", maxWidth: 440, padding: 36, background: "#fff", border: "1px solid #e9e2da", borderRadius: 8, display: "grid", gap: 14, color: "#26211d" }}>
-        <a href="/" style={{ textDecoration: "none", letterSpacing: ".22em", fontSize: 20, color: "#26211d" }}>VELORA</a>
+        <a href="/" style={{ textDecoration: "none", letterSpacing: ".22em", fontSize: 20, color: "#26211d" }}>ZAARLAY</a>
         <p style={{ margin: "10px 0 0", fontSize: 11, letterSpacing: ".18em" }}>INITIAL STORE SETUP</p>
         <h1 style={{ margin: 0, fontSize: 30, fontWeight: 500 }}>Create your admin account</h1>
         <p style={{ margin: 0, color: "#71685f", lineHeight: 1.6 }}>This page works only until the first admin account is created. Keep your password private.</p>

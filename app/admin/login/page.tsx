@@ -32,10 +32,10 @@ export default function AdminLoginPage() {
   }
 
   return <main className="admin-login-shell"><form className="admin-login-card" onSubmit={submit}>
-    <a className="brand-mark" href="/"><span className="brand-v">V</span><span>VELORA</span></a>
+    <a className="brand-mark" href="/"><span className="brand-v">V</span><span>ZAARLAY</span></a>
     <p className="eyebrow">STORE MANAGEMENT</p>
     <h1>Welcome back.</h1>
-    <p className="admin-muted">Sign in to manage your VELORA store.</p>
+    <p className="admin-muted">Sign in to manage your ZAARLAY store.</p>
     <label htmlFor="admin-email">Email address</label>
     <input id="admin-email" type="email" autoComplete="username" required value={email} onChange={(event) => setEmail(event.target.value)} />
     <label htmlFor="admin-password">Password</label>
