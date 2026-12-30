@@ -11,14 +11,28 @@ export default function AccountPage() {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [nextPath, setNextPath] = useState("/");
+  const [sessionUser, setSessionUser] = useState<{ name: string; email: string | null } | null>(null);
+  const [checkingSession, setCheckingSession] = useState(true);
 
   useEffect(() => {
     const next = new URLSearchParams(window.location.search).get("next");
     if (next && next.startsWith("/") && !next.startsWith("//")) setNextPath(next);
-    fetch("/api/account/session").then((response) => {
-      if (response.ok) window.location.replace(next && next.startsWith("/") && !next.startsWith("//") ? next : "/");
-    }).catch(() => undefined);
+    fetch("/api/account/session").then(async (response) => {
+      if (response.ok) {
+        const result = await response.json();
+        if (next && next.startsWith("/") && !next.startsWith("//") && next !== "/") window.location.replace(next);
+        else setSessionUser(result.user);
+      }
+    }).catch(() => undefined).finally(() => setCheckingSession(false));
   }, []);
+
+  async function logout() {
+    await fetch("/api/account/logout", { method: "POST" });
+    setSessionUser(null);
+    setMode("login");
+    setPassword("");
+    window.location.assign("/");
+  }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -42,7 +56,7 @@ export default function AccountPage() {
 
   return <main className="customer-account-page">
     <header className="customer-account-header"><a className="brand-mark" href="/" aria-label="ZAARLAY home"><img src="/zaarlay-logo.svg" alt="ZAARLAY — Elegance in every Essence" /></a><a href="/">← Continue shopping</a></header>
-    <section className="customer-account-card">
+    <section className="customer-account-card">\n      {checkingSession ? <p className="customer-account-intro">Checking your account…</p> : sessionUser ? <><p className="eyebrow">YOUR ZAARLAY ACCOUNT</p><h1>Hello, {sessionUser.name.split(" ")[0]}.</h1><p className="customer-account-intro">You are signed in as {sessionUser.email}. You can now add products to your bag and place orders.</p><button className="customer-account-submit" type="button" onClick={() => window.location.assign("/")}>CONTINUE SHOPPING</button><button className="customer-account-signout" type="button" onClick={() => void logout()}>SIGN OUT</button></> : <>
       <p className="eyebrow">WELCOME TO ZAARLAY</p>
       <h1>{mode === "login" ? "Welcome back." : "Create your account."}</h1>
       <p className="customer-account-intro">{mode === "login" ? "Sign in to add your favourites to your bag and continue shopping." : "Join ZAARLAY to save your bag and shop with your account."}</p>
