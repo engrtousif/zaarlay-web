@@ -99,7 +99,7 @@ export default function ProductCreateForm({ categories }: { categories: Category
     <div className="admin-form-grid">
       <label>Product name<input required minLength={2} value={name} onChange={(e) => updateName(e.target.value)} /></label>
       <label>URL slug<input required value={slug} onChange={(e) => setSlug(e.target.value)} /></label>
-      <label>Product SKU prefix<input required value={sku} onChange={(e) => setSku(e.target.value.toUpperCase())} placeholder="VEL-NEW-001" /></label>
+      <label>Product SKU prefix<input required value={sku} onChange={(e) => setSku(e.target.value.toUpperCase())} placeholder="ZAA-NEW-001" /></label>
       <label>Category<select required value={categoryId} onChange={(e) => { const nextCategoryId = e.target.value; setCategoryId(nextCategoryId); setSizes(sizesForCategory(categories.find((category) => category.id === nextCategoryId)?.name ?? "").join(", ")); }}>{categories.map((category) => <option key={category.id} value={category.id}>{category.name}</option>)}</select></label>
       <label>Sale price (PKR)<input required type="number" min="1" value={price} onChange={(e) => setPrice(e.target.value)} /></label>
       <label>Regular price (PKR) <span>Optional</span><input type="number" min="1" value={compareAtPrice} onChange={(e) => setCompareAtPrice(e.target.value)} placeholder="Original price before discount" /></label>
