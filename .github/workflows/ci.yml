@@ -1,4 +1,4 @@
-name: VELORA CI
+name: ZAARLAY CI
 
 on:
   push:
@@ -7,14 +7,28 @@ on:
     branches: [main]
 
 concurrency:
-  group: velora-ci-${{ github.ref }}
+  group: zaarlay-ci-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   verify:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: ci
+          POSTGRES_PASSWORD: ci
+          POSTGRES_DB: zaarlay_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U ci -d zaarlay_ci"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
     env:
-      DATABASE_URL: mysql://velora:velora@127.0.0.1:3306/velora
+      DATABASE_URL: postgresql://ci:ci@localhost:5432/zaarlay_ci
       AUTH_SECRET: local-ci-secret-at-least-32-characters-long
       NEXT_PUBLIC_SITE_URL: http://localhost:3000
     steps:
