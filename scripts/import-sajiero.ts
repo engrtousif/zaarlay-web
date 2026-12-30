@@ -54,7 +54,7 @@ function optionValue(product: ShopifyProduct, variant: ShopifyVariant, kind: "si
     return value && (kind === "size" ? /size|cup/.test(name) : /colou?r|shade/.test(name));
   });
   if (match.length) return match.join(" / ");
-  if (kind === "size") return values.find((value) => value && !/^(default title)$/i.test(value)) ?? variant.title ?? "One Size";
+  if (kind === "size") return variant.title && !/^(default title)$/i.test(variant.title) ? variant.title : "One Size";
   return "Default";
 }
 
