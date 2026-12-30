@@ -815,3 +815,5 @@ body{background:#fbfaf7;color:#101c2d}
 .customer-account-footnote{margin:20px 0 0;color:#929aa3;font-size:9px;line-height:1.7;text-align:center}
 @media(max-width:760px){.customer-account-link{padding:8px 9px;font-size:8px}.header-actions{gap:10px}.search-box input{width:56px}.customer-account-card{margin-top:38px}}
 @media(max-width:420px){.customer-account-link{font-size:7px;padding:7px}.bag-button{font-size:9px}.customer-account-header .brand-mark img{max-width:145px}}
+
+.customer-account-signout{display:block;width:100%;min-height:42px;margin-top:10px;border:1px solid #d9dee4;border-radius:4px;background:#fff;color:#687382;font-size:9px;font-weight:800;letter-spacing:.1em;cursor:pointer}.customer-account-signout:hover{border-color:#a33f3a;background:#fff5f4;color:#a33f3a}
