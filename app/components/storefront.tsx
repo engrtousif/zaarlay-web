@@ -174,11 +174,6 @@ export default function Storefront({ initialProducts }: { initialProducts?: Stor
 
   function addSelectedProduct() {
     if (!selectedProduct || !selectedSize || !selectedColor) return;
-    if (!customerAuthenticated) {
-      const returnPath = "/?product=" + encodeURIComponent(String(selectedProduct.id));
-      window.location.assign("/account?next=" + encodeURIComponent(returnPath));
-      return;
-    }
     const selectedVariant = selectedProduct.variants?.find((variant) => variant.size === selectedSize && variant.color === selectedColor);
     const sizeSku = selectedSize.toUpperCase().replace(/[^A-Z0-9]+/g, "-");
     const colorSku = selectedColor.toUpperCase().replace(/[^A-Z0-9]+/g, "-");
