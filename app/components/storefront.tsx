@@ -39,6 +39,8 @@ function BrandMark() {
 
 export default function Storefront({ initialProducts }: { initialProducts?: StoreProduct[] }) {
   const catalogue = initialProducts ?? [];
+  const categories = useMemo(() => ["All", ...Array.from(new Set(catalogue.map((product) => product.category)))], [catalogue]);
+  const categoryProducts = useMemo(() => categories.slice(1).map((category) => catalogue.find((product) => product.category === category)), [categories, catalogue]);
   const [activeCategory, setActiveCategory] = useState("All");
   const [activeSlide, setActiveSlide] = useState(0);
   const [showBackToTop, setShowBackToTop] = useState(false);
