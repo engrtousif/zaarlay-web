@@ -50,6 +50,7 @@ export default function Storefront({ initialProducts }: { initialProducts?: Stor
   const catalogue = initialProducts?.length ? initialProducts : products;
   const [activeCategory, setActiveCategory] = useState("All");
   const [activeSlide, setActiveSlide] = useState(0);
+  const [showBackToTop, setShowBackToTop] = useState(false);
   const [search, setSearch] = useState("");
   const [cart, setCart] = useState<CartLine[]>([]);
   const [cartReady, setCartReady] = useState(false);
@@ -64,6 +65,13 @@ export default function Storefront({ initialProducts }: { initialProducts?: Stor
     const matchesSearch = (product.name + " " + product.category).toLowerCase().includes(search.toLowerCase());
     return matchesCategory && matchesSearch;
   }), [activeCategory, search, catalogue]);
+  useEffect(() => {
+    const updateBackToTop = () => setShowBackToTop(window.scrollY > 300);
+    updateBackToTop();
+    window.addEventListener("scroll", updateBackToTop, { passive: true });
+    return () => window.removeEventListener("scroll", updateBackToTop);
+  }, []);
+
   useEffect(() => {
     const timer = window.setInterval(() => setActiveSlide((current) => (current + 1) % heroSlides.length), 6000);
     return () => window.clearInterval(timer);
@@ -201,7 +209,7 @@ export default function Storefront({ initialProducts }: { initialProducts?: Stor
 
       {selectedProduct && <div className="drawer-backdrop options-backdrop" onClick={() => setSelectedProduct(null)}><section className="options-modal" onClick={(event) => event.stopPropagation()} aria-label="Choose product options"><div className="drawer-heading"><div><p className="eyebrow">MAKE IT YOURS</p><h2>{selectedProduct.name}</h2></div><button onClick={() => setSelectedProduct(null)} aria-label="Close options">×</button></div><div className="product-detail-photo" style={selectedProduct.imageUrl ? { backgroundImage: `url("${selectedProduct.imageUrl}")`, backgroundSize: "contain", backgroundPosition: "center", backgroundRepeat: "no-repeat" } : { backgroundImage: "url('/zaarlay-product-catalog.webp')", backgroundSize: "400% 200%", backgroundPosition: selectedProduct.imagePosition }} aria-label={selectedProduct.name + " product photograph"} /><p className="product-description">{selectedProduct.description}</p><label>Choose size</label><div className="option-pills">{selectedProduct.sizes.map((size) => <button key={size} className={selectedSize === size ? "chosen" : ""} onClick={() => setSelectedSize(size)}>{size}</button>)}</div><label>Choose colour</label><div className="option-pills">{selectedProduct.colors.map((color) => <button key={color} className={selectedColor === color ? "chosen" : ""} onClick={() => setSelectedColor(color)}>{color}</button>)}</div><div className="option-price">Rs. {money(selectedProduct.price)}{selectedProduct.compareAtPrice && selectedProduct.compareAtPrice > selectedProduct.price && <><del className="product-original-price">Rs. {money(selectedProduct.compareAtPrice)}</del><span className="product-discount">{Math.round((1 - selectedProduct.price / selectedProduct.compareAtPrice) * 100)}% OFF</span></>}</div><button className="button-primary option-add" onClick={addSelectedProduct}>ADD TO BAG <span>＋</span></button><small className="catalogue-note">Final availability is confirmed against live inventory at checkout.</small></section></div>}
       {cartOpen && <div className="drawer-backdrop" onClick={() => setCartOpen(false)}><aside className="cart-drawer" onClick={(event) => event.stopPropagation()} aria-label="Shopping bag"><div className="drawer-heading"><div><p className="eyebrow">YOUR SELECTION</p><h2>Shopping bag ({cart.length})</h2></div><button onClick={() => setCartOpen(false)} aria-label="Close bag">×</button></div>{cart.length === 0 ? <div className="empty-cart"><span>♡</span><h3>Your bag is waiting</h3><p>Explore the collection and find your new favourites.</p><button onClick={() => setCartOpen(false)}>CONTINUE SHOPPING</button></div> : <><div className="cart-items">{cart.map((line, index) => <div className="cart-item" key={`${line.variantSku}-${index}`}><div className={`cart-thumb product-${line.product.tone.trim()}`} style={line.product.imageUrl ? { backgroundImage: `url("${line.product.imageUrl}")`, backgroundSize: "cover", backgroundPosition: "center" } : { backgroundImage: "url('/zaarlay-product-catalog.webp')", backgroundSize: "400% 200%", backgroundPosition: line.product.imagePosition }} /><div><strong>{line.product.name}</strong><small>{line.size} · {line.color} · Qty {line.quantity}</small><b>Rs. {money(line.product.price * line.quantity)}</b></div><button aria-label="Remove item" onClick={() => setCart((items) => items.filter((_, itemIndex) => itemIndex !== index))}>×</button></div>)}</div><div className="cart-summary"><div><span>Subtotal</span><strong>Rs. {money(cartTotal)}</strong></div><small>Delivery charges calculated at checkout.</small><a className="cart-checkout-link" href="/checkout">CONTINUE TO CHECKOUT ↗</a><p>Final stock and pricing are checked securely before an order is accepted.</p></div></>}</aside></div>}
-      <button className="back-to-top" type="button" aria-label="Back to top" title="Back to top" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>↑</button>
+      {showBackToTop && <button className="back-to-top" type="button" aria-label="Back to top" title="Back to top" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>↑</button>}
     </main>
   );
 }
