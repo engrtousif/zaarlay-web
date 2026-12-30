@@ -487,12 +487,12 @@ body{background:#fbfaf7;color:#101c2d}
 .product-card{transition:transform .35s ease}.product-card:hover{transform:translateY(-6px)}
 .category-tile,.product-art{transition:transform .35s ease,box-shadow .35s ease}
 .category-tile:hover{box-shadow:0 14px 28px rgba(16,28,45,.10)}
-.back-to-top{position:fixed;z-index:30;right:24px;bottom:24px;width:48px;height:48px;border:1px solid rgba(200,166,74,.8);border-radius:50%;background:#101c2d;color:#fff;font-size:25px;line-height:1;box-shadow:0 8px 25px rgba(16,28,45,.22);cursor:pointer;transition:transform .25s,background .25s,box-shadow .25s}
+.back-to-top{position:fixed;z-index:60;right:24px;bottom:126px;width:48px;height:48px;border:1px solid rgba(200,166,74,.8);border-radius:50%;background:#101c2d;color:#fff;font-size:25px;line-height:1;box-shadow:0 8px 25px rgba(16,28,45,.22);cursor:pointer;transition:transform .25s,background .25s,box-shadow .25s}
 .back-to-top:hover{transform:translateY(-5px);background:#c8a64a;color:#101c2d;box-shadow:0 12px 30px rgba(16,28,45,.24)}
 :focus-visible{outline:2px solid #c8a64a;outline-offset:4px}
 @keyframes zaarlay-slide-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
 @keyframes zaarlay-orbit{from{rotate:0deg}to{rotate:360deg}}
 @keyframes zaarlay-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
 @keyframes zaarlay-drift{0%,100%{translate:0 0}50%{translate:0 -10px}}
-@media(max-width:650px){.brand-mark img{width:166px;max-height:50px}.footer-brand .brand-mark img{width:230px}.checkout-header .brand-mark img{width:165px}.admin-topbar .brand-mark img{width:145px}.admin-login-card .brand-mark img{width:205px}.hero-emblem{width:90px}.hero-emblem span{font-size:60px}.hero-slide-controls{right:7%;bottom:6%}.back-to-top{right:16px;bottom:16px;width:44px;height:44px}}
+@media(max-width:650px){.brand-mark img{width:166px;max-height:50px}.footer-brand .brand-mark img{width:230px}.checkout-header .brand-mark img{width:165px}.admin-topbar .brand-mark img{width:145px}.admin-login-card .brand-mark img{width:205px}.hero-emblem{width:90px}.hero-emblem span{font-size:60px}.hero-slide-controls{right:7%;bottom:6%}.back-to-top{right:16px;bottom:114px;width:44px;height:44px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
