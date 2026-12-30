@@ -32,7 +32,7 @@ export default function AdminLoginPage() {
   }
 
   return <main className="admin-login-shell"><form className="admin-login-card" onSubmit={submit}>
-    <a className="brand-mark" href="/"><span className="brand-z">Z</span><span>ZAARLAY</span></a>
+    <a className="brand-mark" href="/" aria-label="ZAARLAY home"><img src="/zaarlay-logo.svg" alt="ZAARLAY — Elegance in every Essence" /></a>
     <p className="eyebrow">STORE MANAGEMENT</p>
     <h1>Welcome back.</h1>
     <p className="admin-muted">Sign in to manage your ZAARLAY store.</p>
