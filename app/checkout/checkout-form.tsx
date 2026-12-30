@@ -22,6 +22,8 @@ export default function CheckoutForm() {
   const [error, setError] = useState("");
   const [placed, setPlaced] = useState<{ orderNumber: string; total: number; paymentMethod: "COD" | "JAZZCASH" | "BANK_TRANSFER" } | null>(null);
   const [paymentMethod, setPaymentMethod] = useState<"COD" | "JAZZCASH" | "BANK_TRANSFER">("COD");
+  const [saveInformation, setSaveInformation] = useState(false);
+  const [textMarketingOptIn, setTextMarketingOptIn] = useState(false);
   const [form, setForm] = useState({
     customerName: "", customerPhone: "", customerEmail: "",
     shippingAddress: "", city: "", province: "Punjab", postalCode: "", customerNotes: "",
@@ -39,6 +41,14 @@ export default function CheckoutForm() {
 
   useEffect(() => {
     try {
+      const savedDetails = window.localStorage.getItem("zaarlay-checkout-details");
+      if (savedDetails) {
+        const details = JSON.parse(savedDetails);
+        if (details && typeof details === "object") {
+          setForm((current) => ({ ...current, ...details }));
+          setSaveInformation(true);
+        }
+      }
       const saved = window.localStorage.getItem("zaarlay-cart");
       if (saved) {
         const parsed: unknown = JSON.parse(saved);
@@ -62,12 +72,19 @@ export default function CheckoutForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...form,
+          textMarketingOptIn,
           paymentMethod,
           items: cart.map((line) => ({ variantSku: line.variantSku, quantity: line.quantity })),
         }),
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "Your order could not be placed.");
+      if (saveInformation) {
+        const { customerName, customerPhone, customerEmail, shippingAddress, city, province, postalCode } = form;
+        window.localStorage.setItem("zaarlay-checkout-details", JSON.stringify({ customerName, customerPhone, customerEmail, shippingAddress, city, province, postalCode }));
+      } else {
+        window.localStorage.removeItem("zaarlay-checkout-details");
+      }
       setPlaced({ orderNumber: result.order.orderNumber, total: result.order.total, paymentMethod });
       setCart([]);
       window.localStorage.removeItem("zaarlay-cart");
@@ -83,16 +100,20 @@ export default function CheckoutForm() {
   return <div className="checkout-layout">
     <section className="checkout-form-wrap"><p className="eyebrow">A FEW DETAILS</p><h1>Checkout</h1><p className="checkout-muted">Complete your delivery details. No account is needed — just enter your delivery information.</p>
       <form onSubmit={submit} className="checkout-form">
-        <div className="checkout-section-heading"><div><span>01</span><h2>Contact information</h2></div><a href="/account?next=%2Fcheckout">Sign in</a></div>
+        <div className="checkout-section-heading"><div><h2>Contact information</h2></div><a href="/account?next=%2Fcheckout">Sign in</a></div>
         <label>Full name<input required minLength={2} maxLength={100} autoComplete="name" value={form.customerName} onChange={(e) => change("customerName", e.target.value)} /></label>
         <label>Mobile number<input required type="tel" autoComplete="tel" placeholder="03XXXXXXXXX" value={form.customerPhone} onChange={(e) => change("customerPhone", e.target.value)} /></label>
         <label>Email address <span>(optional)</span><input type="email" autoComplete="email" value={form.customerEmail} onChange={(e) => change("customerEmail", e.target.value)} /></label>
-        <div className="checkout-section-heading"><div><span>02</span><h2>Delivery address</h2></div></div>
+        <div className="checkout-consent-options">
+          <label><input type="checkbox" checked={saveInformation} onChange={(e) => setSaveInformation(e.target.checked)} /><span>Save this information for next time</span></label>
+          <label><input type="checkbox" checked={textMarketingOptIn} onChange={(e) => setTextMarketingOptIn(e.target.checked)} /><span>Text me with news and offers</span></label>
+        </div>
+        <div className="checkout-section-heading"><div><h2>Delivery address</h2></div></div>
         <label>Complete address<textarea required minLength={8} maxLength={500} autoComplete="street-address" value={form.shippingAddress} onChange={(e) => change("shippingAddress", e.target.value)} /></label>
         <div className="checkout-two-col"><label>City<input required value={form.city} onChange={(e) => change("city", e.target.value)} /></label><label>Province<select value={form.province} onChange={(e) => change("province", e.target.value)}><option>Punjab</option><option>Sindh</option><option>Khyber Pakhtunkhwa</option><option>Balochistan</option><option>Islamabad Capital Territory</option><option>Gilgit-Baltistan</option><option>Azad Jammu and Kashmir</option></select></label></div>
         <label>Postal code <span>(optional)</span><input value={form.postalCode} onChange={(e) => change("postalCode", e.target.value)} /></label>
         <label>Order notes <span>(optional)</span><textarea maxLength={1000} value={form.customerNotes} onChange={(e) => change("customerNotes", e.target.value)} /></label>
-        <div className="checkout-section-heading"><div><span>03</span><h2>Payment method</h2></div></div><fieldset className="checkout-payment-options"><legend>Choose how you would like to pay</legend>
+        <div className="checkout-section-heading"><div><h2>Payment method</h2></div></div><fieldset className="checkout-payment-options"><legend>Choose how you would like to pay</legend>
           <label className={paymentMethod === "COD" ? "selected" : ""}><input type="radio" name="paymentMethod" value="COD" checked={paymentMethod === "COD"} onChange={() => setPaymentMethod("COD")} /><span><strong>Cash on Delivery</strong><small>Pay cash when your parcel arrives.</small></span></label>
           <label className={paymentMethod === "JAZZCASH" ? "selected" : ""}><input type="radio" name="paymentMethod" value="JAZZCASH" checked={paymentMethod === "JAZZCASH"} onChange={() => setPaymentMethod("JAZZCASH")} /><span><strong>JazzCash</strong><small>Pay via JazzCash. We will share the verified payment number and exact amount on WhatsApp after you place the order.</small></span></label>
           <label className={paymentMethod === "BANK_TRANSFER" ? "selected" : ""}><input type="radio" name="paymentMethod" value="BANK_TRANSFER" checked={paymentMethod === "BANK_TRANSFER"} onChange={() => setPaymentMethod("BANK_TRANSFER")} /><span><strong>Bank Transfer</strong><small>Pay by direct bank transfer. We will share the bank account details and exact amount on WhatsApp after you place the order.</small></span></label>
