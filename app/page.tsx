@@ -12,11 +12,11 @@ export default async function HomePage() {
       where: { isActive: true, category: { isActive: true } },
       include: {
         category: { select: { name: true, slug: true } },
-        variants: { where: { isActive: true }, orderBy: [{ size: "asc" }, { color: "asc" }] },
+        variants: { where: { isActive: true, stockQuantity: { gt: 0 } }, orderBy: [{ size: "asc" }, { color: "asc" }] },
         images: { orderBy: { sortOrder: "asc" }, take: 1 },
       },
       orderBy: [{ isFeatured: "desc" }, { createdAt: "desc" }],
-      take: 48,
+      take: 1500,
     });
 
     initialProducts = databaseProducts.map((product, index) => ({
@@ -32,6 +32,7 @@ export default async function HomePage() {
       sku: product.sku || product.slug,
       tone: fallbackTones[index % fallbackTones.length],
       label: product.isFeatured ? "Featured" : undefined,
+      variants: product.variants.map((variant) => ({ sku: variant.sku, size: variant.size ?? "One Size", color: variant.color ?? "Default" })),
       imagePosition: ({"everyday-comfort-bra":"0% 0%","pure-cotton-brief":"33.333% 0%","second-skin-seamless-brief":"66.666% 0%","the-signature-set":"100% 0%","elan-lace-set":"0% 100%","cloud-nine-nightwear":"33.333% 100%","sculpt-smooth-shapewear":"66.666% 100%"} as Record<string,string>)[product.slug] ?? "0% 0%",
     }));
   } catch {
