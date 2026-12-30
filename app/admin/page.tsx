@@ -17,8 +17,9 @@ export default async function AdminDashboardPage() {
   const admin = await getAdminSession();
   if (!admin) redirect("/admin/login");
 
-  const startOfDay = new Date();
-  startOfDay.setHours(0, 0, 0, 0);
+  const todayParts = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Karachi", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date());
+  const datePart = (type: string) => todayParts.find((part) => part.type === type)?.value ?? "";
+  const startOfDay = new Date(`${datePart("year")}-${datePart("month")}-${datePart("day")}T00:00:00+05:00`);
   const [orders, pending, products, lowStock, delivered, todayOrders, recentOrders, attentionOrders] = await Promise.all([
     prisma.order.count(),
     prisma.order.count({ where: { status: { in: ["PENDING", "CONFIRMED", "PROCESSING", "SHIPPED"] } } }),
@@ -34,7 +35,7 @@ export default async function AdminDashboardPage() {
     <section className="admin-page-content">
       <div className="admin-welcome-row">
         <div><p className="admin-kicker">YOUR STORE AT A GLANCE</p><h1>Good day, {admin.name.split(" ")[0]}.</h1><p>Here’s what’s happening with your store today.</p></div>
-        <div className="admin-date-chip"><span>◷</span>{new Date().toLocaleDateString("en-PK", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</div>
+        <div className="admin-date-chip"><span>◷</span>{new Date().toLocaleDateString("en-PK", { timeZone: "Asia/Karachi", weekday: "long", day: "numeric", month: "long", year: "numeric" })}</div>
       </div>
 
       <div className="admin-quick-actions">
