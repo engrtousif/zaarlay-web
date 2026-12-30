@@ -58,3 +58,19 @@ export async function PATCH(request: NextRequest, context: { params: Promise<{ i
     return NextResponse.json({ error: "Product not found or a unique SKU/slug is already in use." }, { status: 409 });
   }
 }
+
+
+export async function DELETE(_request: NextRequest, context: { params: Promise<{ id: string }> }) {
+  const admin = await getAdminSession();
+  if (!admin) return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
+  const { id } = await context.params;
+  try {
+    const existing = await prisma.product.findUnique({ where: { id }, select: { id: true } });
+    if (!existing) return NextResponse.json({ error: "Product not found." }, { status: 404 });
+    await prisma.product.delete({ where: { id } });
+    return NextResponse.json({ success: true });
+  } catch (error) {
+    console.error("Admin product removal failed:", error);
+    return NextResponse.json({ error: "Product could not be removed. Please try again." }, { status: 500 });
+  }
+}
