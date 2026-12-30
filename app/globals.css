@@ -558,3 +558,12 @@ body{background:#fbfaf7;color:#101c2d}
  .product-art .product-label{top:49px;right:8px;font-size:7px;padding:6px}
  .share-toast{bottom:18px;max-width:calc(100vw - 32px);white-space:nowrap}
 }
+
+/* Catalogue imports use real, individually loaded product photography. */
+.category-image-tile{position:relative;overflow:hidden;background-size:cover;background-position:center}
+.category-image-tile .category-tile-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;transition:transform .5s ease}
+.category-image-tile:hover .category-tile-image{transform:scale(1.04)}
+.product-art{background-size:cover;background-position:center}
+.product-card-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.product-detail-photo{display:grid;place-items:center;overflow:hidden}
+.product-detail-photo img{width:100%;height:100%;object-fit:contain}
