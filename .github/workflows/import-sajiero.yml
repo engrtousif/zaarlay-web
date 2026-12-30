@@ -10,11 +10,18 @@ on:
 
 jobs:
   import:
-    if: ${{ inputs.confirm == 'IMPORT-SAJIERO' }}
     runs-on: ubuntu-latest
     env:
       DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      IMPORT_CONFIRMATION: ${{ inputs.confirm }}
     steps:
+      - name: Validate import confirmation
+        shell: bash
+        run: |
+          if [ "$IMPORT_CONFIRMATION" != "IMPORT-SAJIERO" ]; then
+            echo "::error::Confirmation mismatch. Enter exactly IMPORT-SAJIERO in the Run workflow form."
+            exit 1
+          fi
       - name: Checkout repository
         uses: actions/checkout@v4
       - name: Set up Node.js
