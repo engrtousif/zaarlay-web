@@ -33,6 +33,19 @@ export const adminLoginSchema = z.object({
   password: z.string().min(12).max(200),
 });
 
+
+export const customerLoginSchema = z.object({
+  email: z.string().trim().email().max(190),
+  password: z.string().min(12).max(200),
+});
+
+export const customerRegisterSchema = z.object({
+  name: z.string().trim().min(2).max(100),
+  email: z.string().trim().email().max(190),
+  phone: pakistanPhoneSchema,
+  password: z.string().min(12).max(200),
+});
+
 export const orderStatusSchema = z.object({
   status: z.enum(["PENDING", "CONFIRMED", "PROCESSING", "SHIPPED", "DELIVERED", "CANCELLED", "RETURN_REQUESTED", "RETURNED"]),
   note: z.string().trim().max(1000).optional(),
