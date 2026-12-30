@@ -62,11 +62,16 @@ export default function Storefront({ initialProducts }: { initialProducts?: Stor
   const [selectedColor, setSelectedColor] = useState("");
   const [cartOpen, setCartOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [favorites, setFavorites] = useState<string[]>([]);
+  const [favoritesReady, setFavoritesReady] = useState(false);
+  const [showFavoritesOnly, setShowFavoritesOnly] = useState(false);
+  const [shareNotice, setShareNotice] = useState("");
   const visibleProducts = useMemo(() => catalogue.filter((product) => {
     const matchesCategory = activeCategory === "All" || product.category === activeCategory;
     const matchesSearch = (product.name + " " + product.category).toLowerCase().includes(search.toLowerCase());
-    return matchesCategory && matchesSearch;
-  }), [activeCategory, search, catalogue]);
+    const matchesFavorites = !showFavoritesOnly || favorites.includes(String(product.id));
+    return matchesCategory && matchesSearch && matchesFavorites;
+  }), [activeCategory, search, catalogue, favorites, showFavoritesOnly]);
   useEffect(() => {
     const updateBackToTop = () => setShowBackToTop(window.scrollY > 300);
     updateBackToTop();
@@ -103,7 +108,67 @@ export default function Storefront({ initialProducts }: { initialProducts?: Stor
     if (cartReady) window.localStorage.setItem("zaarlay-cart", JSON.stringify(cart));
   }, [cart, cartReady]);
 
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem("zaarlay-favorites");
+      if (saved) {
+        const parsed: unknown = JSON.parse(saved);
+        if (Array.isArray(parsed)) setFavorites(parsed.filter((id): id is string => typeof id === "string"));
+      }
+    } catch {
+      window.localStorage.removeItem("zaarlay-favorites");
+    } finally {
+      setFavoritesReady(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (favoritesReady) window.localStorage.setItem("zaarlay-favorites", JSON.stringify(favorites));
+  }, [favorites, favoritesReady]);
+
+  useEffect(() => {
+    const sharedProductId = new URLSearchParams(window.location.search).get("product");
+    if (!sharedProductId) return;
+    const sharedProduct = catalogue.find((product) => String(product.id) === sharedProductId);
+    if (sharedProduct) {
+      setSelectedProduct(sharedProduct);
+      setSelectedSize(sharedProduct.sizes[0] ?? "");
+      setSelectedColor(sharedProduct.colors[0] ?? "");
+      window.setTimeout(() => document.getElementById("shop")?.scrollIntoView({ behavior: "smooth" }), 150);
+    }
+  }, [catalogue]);
+
   const cartTotal = cart.reduce((total, line) => total + line.product.price * line.quantity, 0);
+
+  function toggleFavorite(product: Product) {
+    const id = String(product.id);
+    setFavorites((items) => items.includes(id) ? items.filter((item) => item !== id) : [...items, id]);
+  }
+
+  async function shareProduct(product: Product) {
+    const url = new URL("/", window.location.origin);
+    url.searchParams.set("product", String(product.id));
+    url.hash = "shop";
+    const shareData = { title: product.name, text: `${product.name} — ZAARLAY | Rs. ${money(product.price)}`, url: url.toString() };
+    try {
+      if (navigator.share) {
+        await navigator.share(shareData);
+        setShareNotice("Product link ready to share");
+      } else {
+        await navigator.clipboard.writeText(shareData.url);
+        setShareNotice("Product link copied");
+      }
+    } catch (error) {
+      if (error instanceof Error && error.name === "AbortError") return;
+      try {
+        await navigator.clipboard.writeText(shareData.url);
+        setShareNotice("Product link copied");
+      } catch {
+        setShareNotice("Could not copy link on this browser");
+      }
+    }
+    window.setTimeout(() => setShareNotice(""), 2600);
+  }
 
   function addSelectedProduct() {
     if (!selectedProduct || !selectedSize || !selectedColor) return;
@@ -140,6 +205,7 @@ export default function Storefront({ initialProducts }: { initialProducts?: Stor
         </nav>
         <div className="header-actions">
           <label className="search-box"><span>⌕</span><input aria-label="Search products" placeholder="Search" value={search} onChange={(event) => { setSearch(event.target.value); document.getElementById("shop")?.scrollIntoView({ behavior: "smooth" }); }} /></label>
+          <button className={showFavoritesOnly ? "favorites-button active" : "favorites-button"} onClick={() => { setShowFavoritesOnly((value) => !value); document.getElementById("shop")?.scrollIntoView({ behavior: "smooth" }); }} aria-pressed={showFavoritesOnly} aria-label={`Show saved favourites, ${favorites.length} items`} title="Saved favourites">♡ <span>{favorites.length}</span></button>
           <button className="bag-button" onClick={() => setCartOpen(true)} aria-label={`Shopping bag, ${cart.length} items`}>Bag <span>{cart.length}</span></button>
         </div>
       </header>
@@ -184,16 +250,16 @@ export default function Storefront({ initialProducts }: { initialProducts?: Stor
       <section className="shop-section" id="shop">
         <div className="section-wrap">
           <div className="section-heading shop-heading"><div><p className="eyebrow">THE ZAARLAY EDIT</p><h2>Made to feel wonderful</h2></div><p>Explore our considered collection of comfort-led essentials.</p></div>
-          <div className="filter-row"><div className="category-filters">{categories.map((category) => <button key={category} className={activeCategory === category ? "filter-chip active" : "filter-chip"} onClick={() => setActiveCategory(category)}>{category}</button>)}</div><span className="result-count">{visibleProducts.length} pieces</span></div>
+          <div className="filter-row"><div className="category-filters">{categories.map((category) => <button key={category} className={activeCategory === category ? "filter-chip active" : "filter-chip"} onClick={() => setActiveCategory(category)}>{category}</button>)}<button className={showFavoritesOnly ? "filter-chip active" : "filter-chip"} onClick={() => setShowFavoritesOnly((value) => !value)}>♡ Favourites ({favorites.length})</button></div><span className="result-count">{visibleProducts.length} pieces</span></div>
           <div className="product-grid">
             {visibleProducts.map((product, index) => <article className="product-card" key={product.id}>
-              <div className={`product-art product-${product.tone.trim()}`} style={product.imageUrl ? { backgroundImage: `url("${product.imageUrl}")`, backgroundPosition: "center", backgroundSize: "cover" } : { backgroundImage: "url(/zaarlay-product-catalog.webp)", backgroundPosition: product.imagePosition, backgroundSize: "400% 200%" }}><span className="product-number">Z / 0{index + 1}</span>{product.label && <span className="product-label">{product.label}</span>}</div>
+              <div className={`product-art product-${product.tone.trim()}`} style={product.imageUrl ? { backgroundImage: `url("${product.imageUrl}")`, backgroundPosition: "center", backgroundSize: "cover" } : { backgroundImage: "url(/zaarlay-product-catalog.webp)", backgroundPosition: product.imagePosition, backgroundSize: "400% 200%" }}><span className="product-number">Z / 0{index + 1}</span>{product.label && <span className="product-label">{product.label}</span>}<div className="product-card-actions"><button type="button" className={favorites.includes(String(product.id)) ? "product-action favorite-action is-favorite" : "product-action favorite-action"} onClick={() => toggleFavorite(product)} aria-label={favorites.includes(String(product.id)) ? `Remove ${product.name} from favourites` : `Save ${product.name} to favourites`} aria-pressed={favorites.includes(String(product.id))} title={favorites.includes(String(product.id)) ? "Remove from favourites" : "Save to favourites"}>{favorites.includes(String(product.id)) ? "♥" : "♡"}</button><button type="button" className="product-action share-action" onClick={() => void shareProduct(product)} aria-label={`Share ${product.name}`} title="Share product"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" /></svg></button></div></div>
               <div className="product-info"><div><p className="product-category">{product.category}</p><h3>{product.name}</h3></div><div className="product-price-wrap"><strong className="product-price">Rs. {money(product.price)}</strong>{product.compareAtPrice && product.compareAtPrice > product.price && <><del className="product-original-price">Rs. {money(product.compareAtPrice)}</del><span className="product-discount">{Math.round((1 - product.price / product.compareAtPrice) * 100)}% OFF</span></>}</div></div>
               <p className="product-description">{product.description}</p>
               <div className="product-bottom"><span>{product.sizes.join(" · ")}</span><button onClick={() => { setSelectedProduct(product); setSelectedSize(product.sizes[0]); setSelectedColor(product.colors[0]); }}>SELECT OPTIONS <span>＋</span></button></div>
             </article>)}
           </div>
-          {visibleProducts.length === 0 && <div className="empty-state"><h3>No pieces found</h3><p>Try another search or collection.</p><button onClick={() => { setSearch(""); setActiveCategory("All"); }}>Clear filters</button></div>}
+          {visibleProducts.length === 0 && <div className="empty-state"><h3>{showFavoritesOnly ? "No favourites saved yet" : "No pieces found"}</h3><p>{showFavoritesOnly ? "Tap the heart on any product to save it here for later." : "Try another search or collection."}</p><button onClick={() => { setSearch(""); setActiveCategory("All"); setShowFavoritesOnly(false); }}> {showFavoritesOnly ? "EXPLORE PRODUCTS" : "CLEAR FILTERS"}</button></div>}
           <p className="catalogue-note">Product visuals are ZAARLAY concept catalogue images. Please confirm that the actual supplier items match before accepting customer orders.</p>
         </div>
       </section>
@@ -211,6 +277,7 @@ export default function Storefront({ initialProducts }: { initialProducts?: Stor
 
       {selectedProduct && <div className="drawer-backdrop options-backdrop" onClick={() => setSelectedProduct(null)}><section className="options-modal" onClick={(event) => event.stopPropagation()} aria-label="Choose product options"><div className="drawer-heading"><div><p className="eyebrow">MAKE IT YOURS</p><h2>{selectedProduct.name}</h2></div><button onClick={() => setSelectedProduct(null)} aria-label="Close options">×</button></div><div className="product-detail-photo" style={selectedProduct.imageUrl ? { backgroundImage: `url("${selectedProduct.imageUrl}")`, backgroundSize: "contain", backgroundPosition: "center", backgroundRepeat: "no-repeat" } : { backgroundImage: "url('/zaarlay-product-catalog.webp')", backgroundSize: "400% 200%", backgroundPosition: selectedProduct.imagePosition }} aria-label={selectedProduct.name + " product photograph"} /><p className="product-description">{selectedProduct.description}</p><label>Choose size</label><div className="option-pills">{selectedProduct.sizes.map((size) => <button key={size} className={selectedSize === size ? "chosen" : ""} onClick={() => setSelectedSize(size)}>{size}</button>)}</div><label>Choose colour</label><div className="option-pills">{selectedProduct.colors.map((color) => <button key={color} className={selectedColor === color ? "chosen" : ""} onClick={() => setSelectedColor(color)}>{color}</button>)}</div><div className="option-price">Rs. {money(selectedProduct.price)}{selectedProduct.compareAtPrice && selectedProduct.compareAtPrice > selectedProduct.price && <><del className="product-original-price">Rs. {money(selectedProduct.compareAtPrice)}</del><span className="product-discount">{Math.round((1 - selectedProduct.price / selectedProduct.compareAtPrice) * 100)}% OFF</span></>}</div><button className="button-primary option-add" onClick={addSelectedProduct}>ADD TO BAG <span>＋</span></button><small className="catalogue-note">Final availability is confirmed against live inventory at checkout.</small></section></div>}
       {cartOpen && <div className="drawer-backdrop" onClick={() => setCartOpen(false)}><aside className="cart-drawer" onClick={(event) => event.stopPropagation()} aria-label="Shopping bag"><div className="drawer-heading"><div><p className="eyebrow">YOUR SELECTION</p><h2>Shopping bag ({cart.length})</h2></div><button onClick={() => setCartOpen(false)} aria-label="Close bag">×</button></div>{cart.length === 0 ? <div className="empty-cart"><span>♡</span><h3>Your bag is waiting</h3><p>Explore the collection and find your new favourites.</p><button onClick={() => setCartOpen(false)}>CONTINUE SHOPPING</button></div> : <><div className="cart-items">{cart.map((line, index) => <div className="cart-item" key={`${line.variantSku}-${index}`}><div className={`cart-thumb product-${line.product.tone.trim()}`} style={line.product.imageUrl ? { backgroundImage: `url("${line.product.imageUrl}")`, backgroundSize: "cover", backgroundPosition: "center" } : { backgroundImage: "url('/zaarlay-product-catalog.webp')", backgroundSize: "400% 200%", backgroundPosition: line.product.imagePosition }} /><div><strong>{line.product.name}</strong><small>{line.size} · {line.color} · Qty {line.quantity}</small><b>Rs. {money(line.product.price * line.quantity)}</b></div><button aria-label="Remove item" onClick={() => setCart((items) => items.filter((_, itemIndex) => itemIndex !== index))}>×</button></div>)}</div><div className="cart-summary"><div><span>Subtotal</span><strong>Rs. {money(cartTotal)}</strong></div><small>Delivery charges calculated at checkout.</small><a className="cart-checkout-link" href="/checkout">CONTINUE TO CHECKOUT ↗</a><p>Final stock and pricing are checked securely before an order is accepted.</p></div></>}</aside></div>}
+      {shareNotice && <div className="share-toast" role="status" aria-live="polite">{shareNotice}</div>}
       {showBackToTop && <button className="back-to-top" type="button" aria-label="Back to top" title="Back to top" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>↑</button>}
     </main>
   );
