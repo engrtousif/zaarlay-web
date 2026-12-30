@@ -15,7 +15,6 @@ class CheckoutError extends Error {
 
 export async function POST(request: NextRequest) {
   const customer = await getCustomerSession();
-  if (!customer) return NextResponse.json({ error: "Please sign in to place your order." }, { status: 401 });
 
   let payload: unknown;
   try {
@@ -90,7 +89,7 @@ export async function POST(request: NextRequest) {
       }
 
       const shippingFee = subtotal >= freeThreshold ? 0 : shippingRate;
-      const orderNumber = `VL-${Date.now().toString(36).toUpperCase()}-${randomInt(1000, 10000)}`;
+      const orderNumber = `ZAA-${Date.now().toString(36).toUpperCase()}-${randomInt(1000, 10000)}`;
 
       for (const [variantSku, quantity] of quantities) {
         const changed = await tx.productVariant.updateMany({
@@ -114,9 +113,9 @@ export async function POST(request: NextRequest) {
       const order = await tx.order.create({
         data: {
           orderNumber,
-          userId: customer.id,
+          userId: customer?.id ?? null,
           paymentMethod: parsed.data.paymentMethod,
-          paymentStatus: parsed.data.paymentMethod === "BANK_TRANSFER" ? "AWAITING_VERIFICATION" : "PENDING",
+          paymentStatus: parsed.data.paymentMethod === "COD" ? "PENDING" : "AWAITING_VERIFICATION",
           subtotal,
           shippingFee,
           total: subtotal + shippingFee,
