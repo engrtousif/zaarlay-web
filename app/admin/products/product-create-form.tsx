@@ -19,7 +19,8 @@ export default function ProductCreateForm({ categories }: { categories: Category
   const [sizes, setSizes] = useState(() => sizesForCategory(categories.find((category) => category.id === (categories[0]?.id ?? ""))?.name ?? "").join(", "));
   const [colors, setColors] = useState("Black, Nude");
   const [image, setImage] = useState<File | null>(null);
-  const [imagePreview, setImagePreview] = useState("");\n  const [imageInputKey, setImageInputKey] = useState(0);
+  const [imagePreview, setImagePreview] = useState("");
+  const [imageInputKey, setImageInputKey] = useState(0);
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
 
