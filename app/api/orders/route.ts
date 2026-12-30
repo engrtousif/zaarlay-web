@@ -122,6 +122,7 @@ export async function POST(request: NextRequest) {
           customerName: parsed.data.customerName,
           customerPhone: parsed.data.customerPhone,
           customerEmail: parsed.data.customerEmail || null,
+          textMarketingOptIn: parsed.data.textMarketingOptIn,
           shippingAddress: parsed.data.shippingAddress,
           city: parsed.data.city,
           province: parsed.data.province,
