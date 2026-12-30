@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 190" role="img" aria-labelledby="title desc">
+<title id="title">ZAARLAY — Elegance in every Essence</title><desc id="desc">Gold hexagonal emblem with a navy Z monogram and ZAARLAY wordmark.</desc>
+<g transform="translate(18 13)">
+<path d="M82 7 151 47 151 127 82 167 13 127 13 47Z" fill="none" stroke="#C8A64A" stroke-width="5"/>
+<path d="M43 51H120L51 123H120V108" fill="none" stroke="#101C2D" stroke-width="8" stroke-linejoin="miter"/>
+<path d="M43 72V51M65 139 130 64H107L41 139Z" fill="none" stroke="#101C2D" stroke-width="7"/>
+</g>
+<text x="190" y="91" fill="#101C2D" font-family="Georgia, 'Times New Roman', serif" font-size="67" letter-spacing="12">ZAARLAY</text>
+<path d="M194 115H290M635 115H731" stroke="#101C2D" stroke-width="2"/>
+<text x="462" y="139" text-anchor="middle" fill="#101C2D" font-family="Georgia, 'Times New Roman', serif" font-size="25" font-style="italic">Elegance in every Essence</text>
+</svg>
