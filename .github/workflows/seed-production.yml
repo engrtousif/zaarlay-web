@@ -1,16 +1,14 @@
 name: Seed production catalogue
 
 on:
-  workflow_dispatch:
-    inputs:
-      confirm:
-        description: "Type SEED to set every catalogue variant stock to 50"
-        required: true
-        type: string
+  push:
+    branches:
+      - main
 
 jobs:
   seed:
-    if: ${{ inputs.confirm == 'SEED' }}
+    # Run only when the pushed commit message explicitly contains "run seed".
+    if: ${{ contains(github.event.head_commit.message, 'run seed') }}
     runs-on: ubuntu-latest
     env:
       DATABASE_URL: ${{ secrets.DATABASE_URL }}
