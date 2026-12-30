@@ -27,6 +27,13 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Enter a name, valid email, and password of at least 12 characters." }, { status: 400 });
   }
 
+  if (!process.env.DATABASE_URL) {
+    return NextResponse.json({ error: "Database is not configured. Please check the Vercel DATABASE_URL environment variable." }, { status: 503 });
+  }
+  if (!process.env.AUTH_SECRET || process.env.AUTH_SECRET.length < 32) {
+    return NextResponse.json({ error: "Admin authentication is not configured. Please set a 32+ character AUTH_SECRET in Vercel and redeploy." }, { status: 503 });
+  }
+
   try {
     const user = await prisma.$transaction(async (tx) => {
       const existingAdmins = await tx.user.count({ where: { role: "ADMIN" } });
@@ -49,6 +56,7 @@ export async function POST(request: NextRequest) {
     if (error instanceof Error && error.message === "ADMIN_ALREADY_EXISTS") {
       return NextResponse.json({ error: "An admin account has already been created. Please sign in." }, { status: 409 });
     }
-    return NextResponse.json({ error: "Admin setup failed. Please try again or check the Vercel deployment logs." }, { status: 503 });
+    console.error("[admin/setup] Admin setup failed:", error instanceof Error ? { name: error.name, message: error.message } : "Unknown error");
+    return NextResponse.json({ error: "Admin setup failed. Please check the Vercel function logs." }, { status: 503 });
   }
 }
